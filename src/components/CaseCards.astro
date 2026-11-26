@@ -47,7 +47,12 @@ const items: Card[] = ids
             <div class="cc-text">
               <p class="cc-kind">{i.kind}</p>
               <h3 class="t-h3">{i.name}</h3>
-              {i.hud && <p class="cc-status">{i.status}</p>}
+              {i.hud && (
+                <p class="cc-status">
+                  <span class="cc-dot" aria-hidden="true" />
+                  {i.status}
+                </p>
+              )}
               <p class="muted">{i.lede}</p>
               <span class="cc-go">
                 {i.hud ? t.workIndex.labCta : m.cta} <span aria-hidden="true">→</span>
@@ -156,11 +161,38 @@ const items: Card[] = ids
     place-items: center;
     padding: clamp(14px, 2vw, 24px);
   }
+  /* the HUD switches to its portrait layout (about 1 : 1.05 with its frame) at card size: fit it to the height */
   .cc-hud :global(.sh) {
-    width: min(100%, calc((100cqh - 2 * clamp(14px, 2vw, 24px)) * 2.05));
+    width: min(100%, calc(100cqh / 1.07)); /* cqh is the padded thumb's content height */
+  }
+  /* at card size the HUD's fixed number column is too narrow for two digits: let it fit them */
+  .cc-hud :global(.split) {
+    grid-template-columns: max-content 1fr max-content;
+  }
+  .cc-hud :global(.split .n) {
+    white-space: nowrap;
+  }
+  /* a row with a HUD gets taller screens, so the HUD reads at a useful size */
+  .cc-list:has(.cc-hud) .cc-thumb {
+    aspect-ratio: 16 / 9;
+  }
+  /* one card per row on phones: the HUD card alone can be taller, so its text floor fits */
+  @media (max-width: 820px) {
+    .cc-list .cc-thumb.cc-hud {
+      aspect-ratio: 6 / 5;
+    }
+  }
+  .cc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
   }
   .cc-status {
     justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 3px 12px;
     border-radius: 999px;
     background: var(--navy);

@@ -8,6 +8,9 @@ interface Props {
   paths?: { zh: string; en: string };
 }
 const { t, lang, paths = { zh: "/", en: "/en/" } } = Astro.props;
+// the link for the section this page belongs to (a case page belongs to Work)
+const here = Astro.url.pathname;
+const current = (href: string) => !href.includes("#") && href !== t.path && here.startsWith(href);
 ---
 
 <header class="hdr" data-hdr>
@@ -21,7 +24,9 @@ const { t, lang, paths = { zh: "/", en: "/en/" } } = Astro.props;
         {
           t.nav.map((n) => (
             <li>
-              <a href={`${t.path}${n.href}`}>{n.label}</a>
+              <a href={`${t.path}${n.href}`} aria-current={current(`${t.path}${n.href}`) ? "page" : undefined}>
+                {n.label}
+              </a>
             </li>
           ))
         }
@@ -87,7 +92,7 @@ const { t, lang, paths = { zh: "/", en: "/en/" } } = Astro.props;
   }
   .nav ul a {
     display: block;
-    padding: 10px 14px;
+    padding: 10px 10px;
     font-weight: 700;
     font-size: 0.98rem;
     text-decoration: none;
@@ -96,6 +101,10 @@ const { t, lang, paths = { zh: "/", en: "/en/" } } = Astro.props;
   }
   .nav ul a:hover {
     background: var(--mist);
+  }
+  .nav ul a[aria-current="page"] {
+    text-decoration: underline 2px var(--orange);
+    text-underline-offset: 8px;
   }
   .nav-cta {
     min-height: 46px;
@@ -138,8 +147,8 @@ const { t, lang, paths = { zh: "/", en: "/en/" } } = Astro.props;
     display: none;
   }
 
-  /* four nav links + CTA + language switch need ~1040px in English; below that the menu folds */
-  @media (max-width: 1040px) {
+  /* four nav links + CTA + language switch need ~950px in English; below that the menu folds */
+  @media (max-width: 980px) {
     .hdr-in {
       height: 68px;
       gap: 12px;

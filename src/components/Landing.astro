@@ -1,7 +1,7 @@
 ---
 // Landing pages for the two ways people look for us: /services/ (outsourcing an app, website or system) and
 // /sports-tech/ (a sports-tech partner). Copy in src/i18n/landing.ts. Sections, in order:
-//   opening (h1, lede, facts) · [sports: work cards, proof band] · offers · steps · [services: proof band, work cards] · FAQ · contact
+//   opening (h1, lede, facts) · project cards · proof band · offers · steps · FAQ · contact
 // The FAQ is plain HTML <details>, so every answer is in the page for search engines and AI crawlers, and the same
 // questions are sent as FAQPage structured data from Base.
 import Base from "../layouts/Base.astro";
@@ -12,7 +12,7 @@ import CaseCards from "./CaseCards.astro";
 import ProofBand from "./ProofBand.astro";
 import Contact from "./Contact.astro";
 import Effects from "./Effects.astro";
-import { md } from "../i18n/md";
+import { md, plain } from "../i18n/md";
 import { EMAIL, copy, type Lang } from "../i18n/copy";
 import { landings, type LandingSlug } from "../i18n/landing";
 interface Props {
@@ -30,9 +30,14 @@ const crumbs = [
 const num = (n: number) => String(n + 1).padStart(2, "0");
 // the email address in an answer becomes a link
 const withMail = (s: string) => s.split(EMAIL);
+// on English pages, Chinese names (旋轉教練, 奇斯科技) are marked as Chinese so screen readers voice them right
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const cjk = (s: string) =>
+  lang === "en" ? esc(s).split(/([\u3400-\u9fff\uf900-\ufaff]+)/).map((p, i) => (i % 2 ? `<span lang="zh-Hant-TW">${p}</span>` : p)).join("") : esc(s);
+const faq = l.faq.map((f) => ({ q: plain(f.q), a: f.a }));
 ---
 
-<Base t={t} lang={lang} title={l.meta.title} description={l.meta.description} paths={paths} crumbs={crumbs} faq={l.faq}>
+<Base t={t} lang={lang} title={l.meta.title} description={l.meta.description} paths={paths} crumbs={crumbs} faq={faq}>
   <a class="skip" href="#main">{t.a11y.skip}</a>
   <Header t={t} lang={lang} paths={paths} />
   <main id="main" class={`lp lp-${slug}`}>
@@ -53,7 +58,13 @@ const withMail = (s: string) => s.split(EMAIL);
               l.facts.map((f) => (
                 <div>
                   <dt>{f.k}</dt>
-                  <dd>{f.v === EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : f.v}</dd>
+                  {f.v === EMAIL ? (
+                    <dd>
+                      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                    </dd>
+                  ) : (
+                    <dd set:html={cjk(f.v)} />
+                  )}
                 </div>
               ))
             }
@@ -62,17 +73,14 @@ const withMail = (s: string) => s.split(EMAIL);
       </div>
     </section>
 
-    {
-      l.workFirst && (
-        <section class="work work-first" aria-label={l.workTitle}>
-          <div class="wrap">
-            <CaseCards t={t} lang={lang} heading={l.workTitle} ids={l.work} />
-          </div>
-        </section>
-      )
-    }
+    <section class="work" aria-label={l.workTitle}>
+      <div class="wrap">
+        <CaseCards t={t} lang={lang} heading={l.workTitle} ids={l.work} />
+        <p class="work-note muted">{l.workNote}</p>
+      </div>
+    </section>
 
-    {l.workFirst && <ProofBand band={l.band} />}
+    <ProofBand band={l.band} />
 
     <section class="section offers" aria-labelledby="offers-title">
       <div class="wrap layout">
@@ -83,13 +91,13 @@ const withMail = (s: string) => s.split(EMAIL);
         <ul role="list" class="list">
           {
             l.offers.map((o, i) => (
-              <li data-spotlight>
+              <li>
                 <Grain class="g" color={i % 2 ? "var(--orange)" : "var(--navy-2)"} flip={i % 2 === 1} />
                 <h3 class="t-h3">{o.name}</h3>
                 <p class="muted">{o.body}</p>
                 {o.link && (
                   <a class="ol" href={o.link.href}>
-                    {o.link.label} <span aria-hidden="true">→</span>
+                    <span>{o.link.label}</span> <span class="arr" aria-hidden="true">→</span>
                   </a>
                 )}
               </li>
@@ -118,18 +126,6 @@ const withMail = (s: string) => s.split(EMAIL);
       </div>
     </section>
 
-    {!l.workFirst && <ProofBand band={l.band} />}
-
-    {
-      !l.workFirst && (
-        <section class="section work" aria-label={l.workTitle}>
-          <div class="wrap">
-            <CaseCards t={t} lang={lang} heading={l.workTitle} ids={l.work} />
-          </div>
-        </section>
-      )
-    }
-
     <section class="section faq" aria-labelledby="faq-title">
       <div class="wrap layout">
         <div class="intro">
@@ -140,11 +136,13 @@ const withMail = (s: string) => s.split(EMAIL);
             l.faq.map((f, i) => (
               <details open={i === 0}>
                 <summary>
-                  <h3 class="q">{f.q}</h3>
+                  <h3 class="q" set:html={md(f.q)} />
                   <span class="pm" aria-hidden="true" />
                 </summary>
                 <p class="a">
-                  {withMail(f.a).map((part, n) => (n === 0 ? part : [<a href={`mailto:${EMAIL}`}>{EMAIL}</a>, part]))}
+                  {withMail(f.a).map((part, n) =>
+                    n === 0 ? <Fragment set:html={cjk(part)} /> : [<a href={`mailto:${EMAIL}`}>{EMAIL}</a>, <Fragment set:html={cjk(part)} />],
+                  )}
                   {f.link && (
                     <>
                       {" "}
@@ -233,9 +231,13 @@ const withMail = (s: string) => s.split(EMAIL);
     text-underline-offset: 4px;
   }
 
-  /* ---- work cards ---- */
-  .work-first {
+  /* ---- project cards: right under the opening, so the work shows before the words ---- */
+  .work {
     padding-block: 0 clamp(80px, 10vw, 152px);
+  }
+  .work-note {
+    margin-top: 20px;
+    font-size: 0.85rem;
   }
 
   /* ---- offers: same rhythm as the home page's services ---- */
@@ -275,6 +277,7 @@ const withMail = (s: string) => s.split(EMAIL);
     margin-top: 0.5em;
     grid-row: span 3;
   }
+  /* navy text (文字橘 on 霧藍 is under 4.5:1 at this size), orange underline and arrow */
   .ol {
     justify-self: start;
     display: inline-flex;
@@ -282,12 +285,19 @@ const withMail = (s: string) => s.split(EMAIL);
     gap: 6px;
     min-height: 44px;
     font-weight: 700;
-    color: var(--orange-text);
+    color: var(--navy);
     text-decoration: none;
   }
-  .ol:hover {
-    text-decoration: underline;
+  .ol span:first-child {
+    text-decoration: underline 2px var(--orange);
     text-underline-offset: 5px;
+  }
+  .ol .arr {
+    color: var(--orange-text);
+    transition: transform 0.2s var(--ease);
+  }
+  .ol:hover .arr {
+    transform: translateX(4px);
   }
 
   /* ---- steps ---- */
@@ -385,7 +395,12 @@ const withMail = (s: string) => s.split(EMAIL);
   }
 
   @media (max-width: 960px) {
-    .op-grid,
+    .op-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* below this the two-column offer list next to the intro gets too narrow for Chinese headings */
+  @media (max-width: 1180px) {
     .layout {
       grid-template-columns: 1fr;
     }

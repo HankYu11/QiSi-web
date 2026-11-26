@@ -28,7 +28,8 @@ export type Landing = {
   /** project cards: case slugs, FreshToGo ("freshtogo") or a lab product ("spin-coach") */
   workTitle: string;
   work: string[];
-  workFirst: boolean;
+  /** says the card screens are real interfaces with sample data */
+  workNote: string;
   band: { title: string; intro: string; items: { n: string; label: string }[]; note: string; link: Link };
   offerTitle: string;
   offerIntro: string;
@@ -51,8 +52,8 @@ const servicesEn: Landing = {
       "Outsource your app, website, SaaS or internal system to QI SI, a product studio in Taipei. We work out what you and your users need, then design, build, test and launch it, and keep shipping after launch.",
   },
   crumb: "Services",
-  chapter: "Services",
-  title: "Software development, |from the first sketch |to long after launch.",
+  chapter: "Software development services",
+  title: "Apps, websites and systems, |from the first sketch |to long after launch.",
   lede:
     "QI SI is a product studio in Taipei. Hand us your mobile app, website, SaaS product or internal system: we work out what you and your users need, then design, build, test and launch it, and keep shipping updates based on what the people using it run into.",
   ctaPrimary: "Start a project",
@@ -64,7 +65,7 @@ const servicesEn: Landing = {
     { k: "Contact", v: EMAIL },
   ],
   offerTitle: "What you can |hand us",
-  offerIntro: "We choose the stack after we understand the problem and the people it’s for. Each of these is backed by a product we built end to end and shipped.",
+  offerIntro: "We choose the stack after we understand the problem and the people it’s for. Most of these come with a live product we built end to end.",
   offers: [
     {
       name: "Mobile apps",
@@ -77,8 +78,8 @@ const servicesEn: Landing = {
       link: { href: "/en/work/wawa-house/", label: "WAWA HOUSE" },
     },
     {
-      name: "SaaS, booking and operations systems",
-      body: "Subscription software, booking systems and back offices, with the accounts, roles and admin tools a working business needs, like a badminton venue’s booking system.",
+      name: "Booking and operations systems",
+      body: "Booking systems and back offices with the accounts, roles and admin tools a working business needs, like a badminton venue’s booking system. Subscription software too.",
       link: { href: "/en/work/court-booking/", label: "Court booking" },
     },
     {
@@ -88,11 +89,11 @@ const servicesEn: Landing = {
     },
     {
       name: "Backends, APIs and AI features",
-      body: "The services, data and integrations everything else depends on, such as ECPay payments and the Claude API. The WAWA HOUSE back office uses AI to help write product copy.",
+      body: "The services, data and integrations a product stands on, such as an ECPay payment integration and the Claude API. The WAWA HOUSE back office uses AI to help write product copy.",
     },
     {
       name: "Sports tech",
-      body: "Measuring play with a phone camera, and booking systems for venues. Spin Coach, our own app, reads table-tennis serves.",
+      body: "Measuring serve spin with a phone camera, and booking systems for venues. Spin Coach, our own app in testing, reads table-tennis serves.",
       link: { href: "/en/sports-tech/", label: "Sports tech" },
     },
   ],
@@ -113,7 +114,7 @@ const servicesEn: Landing = {
   },
   workTitle: "Products we’ve shipped",
   work: ["freshtogo", "wawa-house", "court-booking", "scrap-cars"],
-  workFirst: false,
+  workNote: "Card screens are the real interfaces, shown with sample data.",
   faqTitle: "Questions clients ask",
   faq: [
     {
@@ -134,7 +135,7 @@ const servicesEn: Landing = {
     },
     {
       q: "Which technologies do you use?",
-      a: "We have no house stack; we choose one after we understand the problem. Products we’ve shipped use Kotlin Multiplatform and Compose Multiplatform (one codebase for iOS and Android), Ktor on Google Cloud Run, React, Vue 3, Laravel, the LINE Messaging API and LIFF, ECPay payments and the Claude API.",
+      a: "We have no house stack; we choose one after we understand the problem. Products we’ve shipped use Kotlin Multiplatform and Compose Multiplatform (one codebase for iOS and Android), Ktor on Google Cloud Run, React, Vue 3, Laravel, the LINE Messaging API and LIFF, an ECPay payment integration and the Claude API.",
     },
     {
       q: "Do you use AI? How do you keep the quality up?",
@@ -164,8 +165,8 @@ const servicesZh: Landing = {
       "想把 App、網站、SaaS 或內部系統外包開發？奇斯科技是台北的產品工作室，先弄清楚你和你的使用者需要什麼，再設計、開發、測試到上線，上線之後持續更新。",
   },
   crumb: "服務",
-  chapter: "服務",
-  title: "軟體開發外包，|從第一張草圖，|負責到上線之後。",
+  chapter: "軟體開發外包・委託開發",
+  title: "App、網站與系統，|從第一張草圖|負責到上線之後。",
   lede:
     "奇斯科技是台北的產品工作室。行動 App、網站、SaaS 產品或內部系統，都可以交給我們：先弄清楚你和你的使用者需要什麼，再設計、開發、測試、上線；上線之後，也依照使用的人實際遇到的狀況持續更新。",
   ctaPrimary: "聊聊你的專案",
@@ -177,7 +178,7 @@ const servicesZh: Landing = {
     { k: "聯絡", v: EMAIL },
   ],
   offerTitle: "可以交給|我們的事",
-  offerIntro: "先弄懂問題和要用它的人，再決定用什麼技術。以下每一項，都有我們從頭到尾打造、已經上線的產品。",
+  offerIntro: "先弄懂問題和要用它的人，再決定用什麼技術。以下大部分項目，都有我們從頭到尾打造、已經上線的產品可以看。",
   offers: [
     {
       name: "行動 App",
@@ -190,22 +191,22 @@ const servicesZh: Landing = {
       link: { href: "/work/wawa-house/", label: "泰香旺旺屋" },
     },
     {
-      name: "SaaS 與營運系統",
-      body: "訂閱制軟體、預約系統與管理後台，連同帳號、權限與管理工具，真正在營運的產品該有的都有，像是羽球場的預約系統。",
+      name: "預約與營運系統",
+      body: "預約系統與管理後台，連同帳號、權限與管理工具，真正在營運的產品該有的都有，像是羽球場的預約系統。訂閱制的 SaaS 也做。",
       link: { href: "/work/court-booking/", label: "羽球場預約系統" },
     },
     {
       name: "LINE 官方帳號與 LIFF",
-      body: "預約確認、通知、會員頁面和外勤作業，直接在客戶和員工每天打開的 LINE 裡完成。報廢車收購管理系統的業務、司機和送件，全在 LINE 上工作。",
+      body: "預約確認、通知、會員頁面和外勤作業，直接在客戶和員工每天打開的 LINE 裡完成。報廢車收購管理系統的業務、司機和送件大哥，都直接在 LINE 上作業。",
       link: { href: "/work/scrap-cars/", label: "報廢車收購管理系統" },
     },
     {
       name: "後端、API 與 AI 功能",
-      body: "其他一切都仰賴的服務、資料與系統串接，像是綠界金流和 Claude API。泰香旺旺屋的管理後台，會用 AI 幫忙寫商品文案。",
+      body: "撐起整個產品的服務、資料與系統串接，像是串接綠界金流和 Claude API。泰香旺旺屋的管理後台，會用 AI 幫忙寫商品文案。",
     },
     {
       name: "運動科技",
-      body: "用手機相機量測球員的表現，也替球館打造預約系統。我們自己的 App「旋轉教練」，看得懂桌球發球的旋轉。",
+      body: "用手機相機量測發球的旋轉，也替球館打造預約系統。我們自己開發中的 App「旋轉教練」，看得懂桌球發球的旋轉。",
       link: { href: "/sports-tech/", label: "運動科技" },
     },
   ],
@@ -226,15 +227,15 @@ const servicesZh: Landing = {
   },
   workTitle: "已經上線的產品",
   work: ["freshtogo", "wawa-house", "court-booking", "scrap-cars"],
-  workFirst: false,
+  workNote: "卡片畫面為實際介面，店家、價格與姓名為示意資料。",
   faqTitle: "常見問題",
   faq: [
     {
       q: "奇斯科技是做什麼的？",
-      a: "奇斯科技（QI SI TECHNOLOGY LIMITED）是台北的產品工作室，為客戶設計、開發並上線行動 App、網站、SaaS 產品、內部系統與後端 API，也打造自己的產品，像是旋轉教練。我們不只做出客戶要的，也做出客戶的使用者需要的。",
+      a: "奇斯科技（QI SI TECHNOLOGY LIMITED）是台北的產品工作室，為客戶設計、開發行動 App、網站、SaaS 產品、內部系統與後端 API，並負責到正式上線；也打造自己的產品，像是旋轉教練。我們不只做出客戶要的，也做出客戶的使用者需要的。",
     },
     {
-      q: "可以把 App 或系統外包給你們開發嗎？",
+      q: "可以把 App 或系統|外包給你們開發嗎？",
       a: "可以。從釐清需求、設計流程與介面、開發與測試，到上架審核和伺服器上線，都可以整個交給我們。鮮款款、泰香旺旺屋的官網與購物系統、羽球場預約系統和報廢車收購管理系統，都是我們從頭到尾打造的。",
     },
     {
@@ -243,11 +244,11 @@ const servicesZh: Landing = {
     },
     {
       q: "費用和時程怎麼估？",
-      a: "要看做的範圍。先寄信跟我們聊聊你的專案，我們弄清楚之後，再跟你討論範圍、報價與時程。",
+      a: "要看專案範圍而定。先寄信跟我們聊聊你的專案，我們弄清楚之後，再跟你討論範圍、報價與時程。",
     },
     {
       q: "你們用什麼技術？",
-      a: "我們不綁定任何技術，先弄懂問題再選。已上線的產品用過 Kotlin Multiplatform 與 Compose Multiplatform（iOS、Android 共用程式碼）、Google Cloud Run 上的 Ktor、React、Vue 3、Laravel、LINE Messaging API 與 LIFF、綠界金流，以及 Claude API。",
+      a: "我們不綁定任何技術，先弄懂問題再選。已上線的產品用過 Kotlin Multiplatform 與 Compose Multiplatform（iOS、Android 共用程式碼）、Google Cloud Run 上的 Ktor、React、Vue 3、Laravel、LINE Messaging API 與 LIFF、綠界金流串接，以及 Claude API。",
     },
     {
       q: "你們用 AI 開發嗎？品質怎麼顧？",
@@ -278,9 +279,9 @@ const sportsEn: Landing = {
   },
   crumb: "Sports tech",
   chapter: "Sports tech",
-  title: "Let’s build sports tech |that works on court.",
+  title: "Let’s build sports tech |that holds up on court.",
   lede:
-    "Spin Coach is our own product: a phone beside the table that reads the spin of every serve. We also built the booking system a badminton venue runs on. If you’re a sports brand, a venue, a coaching team or a sports-tech company with an idea for an app or system, we’d like to hear it.",
+    "Spin Coach is our own product in testing: a phone beside the table that reads a serve’s spin in about a second. We also built the booking system a badminton venue runs on. If you’re a sports brand, a venue, a coaching team or a sports-tech company with an idea for an app or system, we’d like to hear it.",
   ctaPrimary: "Talk to us",
   ctaSecondary: { href: spinEn.path, label: "See Spin Coach" },
   facts: [
@@ -291,7 +292,7 @@ const sportsEn: Landing = {
   ],
   workTitle: "Sports tech we’ve built",
   work: ["spin-coach", "court-booking"],
-  workFirst: true,
+  workNote: "The Spin Coach screen is redrawn from the real app; the court booking screen is the real interface with sample data.",
   band: {
     title: spinEn.proofTitle,
     intro: spinEn.proofIntro,
@@ -309,11 +310,11 @@ const sportsEn: Landing = {
     },
     {
       name: "Feedback between balls",
-      body: "The result is spoken before the next ball, so players never walk to the screen. When a serve has little spin, Spin Coach says why.",
+      body: "The result is spoken, in English for now, before the next ball, so players never walk to the screen. When a serve has little spin, Spin Coach says why.",
     },
     {
       name: "Apps for players and coaches",
-      body: "Training apps that show players what they can’t see for themselves. A coach view that follows each student’s serves over time is planned for Spin Coach.",
+      body: "An app that shows players what they can’t see for themselves. A coach view that follows each student’s serves over time is planned for Spin Coach.",
     },
     {
       name: "Venue booking and operations",
@@ -322,7 +323,7 @@ const sportsEn: Landing = {
     },
     {
       name: "Gear designed with the software",
-      body: "When the software needs something physical, we design that too. Spin Coach’s ball-marking tools are designed for 3D printing.",
+      body: "When the software needs something physical, we design that too. Spin Coach’s ball-marking tools are designed for 3D printing (not printed yet).",
     },
     {
       name: "From feasibility to the court",
@@ -375,20 +376,20 @@ const sportsZh: Landing = {
   },
   crumb: "運動科技",
   chapter: "運動科技",
-  title: "一起把運動科技，|做成上場就能用的產品。",
+  title: "一起把運動科技，|做成上場|就能用的產品。",
   lede:
-    "旋轉教練是我們自己的產品：手機架在球桌旁，就能看懂每一顆發球的旋轉。我們也為一間羽球場打造了已經上線的預約系統。如果你是運動品牌、球館、教練團隊，或正在做運動科技的公司，手上有想做成 App 或系統的點子，我們很想聽聽。",
+    "旋轉教練是我們自己開發中的產品：手機架在球桌旁，大約一秒就說出這顆發球的旋轉。我們也為一間羽球場打造預約系統，已經正式上線使用。如果你是運動品牌、球館、教練團隊，或正在做運動科技的公司，手上有想做成 App 或系統的點子，我們很想聽聽。",
   ctaPrimary: "聊聊合作",
   ctaSecondary: { href: spinZh.path, label: "看旋轉教練" },
   facts: [
     { k: "自有產品", v: "旋轉教練，開發中原型" },
     { k: "客戶案例", v: "羽球場預約系統，已上線" },
-    { k: "在手機上", v: "1080p、每秒 240 格，量測在手機上完成" },
+    { k: "規格", v: "1080p、每秒 240 格，量測在手機上完成" },
     { k: "聯絡", v: EMAIL },
   ],
   workTitle: "我們做過的運動科技",
   work: ["spin-coach", "court-booking"],
-  workFirst: true,
+  workNote: "旋轉教練畫面依 App 實際介面重新繪製；羽球場畫面為實際介面，姓名為示意資料。",
   band: {
     title: spinZh.proofTitle,
     intro: spinZh.proofIntro,
@@ -396,7 +397,7 @@ const sportsZh: Landing = {
     note: spinZh.proofNote,
     link: { href: spinZh.path, label: "看旋轉教練的完整故事" },
   },
-  offerTitle: "我們能|一起做的",
+  offerTitle: "我們能|一起做的事",
   offerIntro: "以下是我們在桌球與羽球上做過、學到的事。",
   offers: [
     {
@@ -405,12 +406,12 @@ const sportsZh: Landing = {
       link: { href: spinZh.path, label: "旋轉教練" },
     },
     {
-      name: "兩顆球之間的即時回饋",
-      body: "下一顆球之前，就用語音說出結果，球員不用走到手機前看；旋轉不夠時，還會說出原因。",
+      name: "即時語音回饋",
+      body: "下一顆球之前，就用語音說出結果（目前是英文語音），球員不用走到手機前看；旋轉不夠時，還會說出原因。",
     },
     {
       name: "給球員和教練的 App",
-      body: "讓球員看見自己看不到的表現。旋轉教練接下來規劃的教練模式，會追蹤每位學生一段時間以來的發球。",
+      body: "讓球員看見自己看不到的表現。旋轉教練接下來規劃的教練模式，會記錄每位學員長期的發球變化。",
     },
     {
       name: "球館預約與營運",
@@ -418,18 +419,18 @@ const sportsZh: Landing = {
       link: { href: "/work/court-booking/", label: "羽球場預約系統" },
     },
     {
-      name: "跟軟體一起設計的器材",
-      body: "軟體需要搭配實體工具時，我們連工具一起設計。旋轉教練的球標記工具，就是為 3D 列印設計的。",
+      name: "搭配軟體的器材",
+      body: "軟體需要搭配實體工具時，我們連工具一起設計。旋轉教練的球標記工具，就是為 3D 列印設計的（設計完成，尚未實際列印）。",
     },
     {
-      name: "從可行性測試到上場",
+      name: "從可行性到上場",
       body: "先證明手機做得到，再一版一版逼近球員真的能用的樣子。旋轉教練從 0.1 版一顆發球要算 9 到 16 秒，到 0.13 版中位數約 1.1 秒。",
     },
   ],
   stepsTitle: "合作方式",
   steps: [
     { title: "委託我們開發", body: "你有運動產品的構想，或現有的服務需要 App、系統。我們負責設計、開發到上線，上線之後持續更新。" },
-    { title: "一起做、一起驗證", body: "你帶來對運動的了解、場地和球員，我們帶來工程。一起把點子做成原型，在真實的場地上測試。" },
+    { title: "一起做、一起驗證", body: "你熟悉這項運動、有場地和球員；技術和開發交給我們。一起把點子做成原型，在真實的場地上測試。" },
     { title: "一起測試旋轉教練", body: "球館、教練與桌球品牌：旋轉教練需要更多球館、真正的球桌和各種光線來測試。想試試看，歡迎來信。" },
   ],
   faqTitle: "運動科技常見問題",

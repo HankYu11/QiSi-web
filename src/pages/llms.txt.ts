@@ -14,7 +14,8 @@ const section = (lang: Lang, abs: (p: string) => string) => {
   const svc = landings.services[lang];
   const sport = landings["sports-tech"][lang];
   const line = (name: string, path: string, note: string) => `- [${plain(name)}](${abs(path)}): ${plain(note)}`;
-  const faq = (l: typeof svc) => l.faq.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n");
+  const faq = (l: typeof svc) => l.faq.map((f) => `### ${plain(f.q)}\n\n${f.a}`).join("\n\n");
+  const sep = zh ? "：" : ": ";
   return [
     zh ? "## 公司" : "## Company",
     "",
@@ -31,16 +32,19 @@ const section = (lang: Lang, abs: (p: string) => string) => {
     "",
     zh ? "## 服務（軟體開發外包）" : "## Services (software development for clients)",
     "",
-    ...svc.offers.map((o) => `- ${o.name}${zh ? "：" : ": "}${o.body}`),
+    ...svc.offers.map((o) => `- ${o.name}${sep}${o.body}`),
     "",
     zh ? "## 案例（已上線）" : "## Work (live)",
     "",
-    ...workItems(lang).map((i) => line(`${i.name} ${i.nameAlt}`, i.path, `${i.kind}. ${i.lede}`)),
+    ...workItems(lang).map((i) => line(`${i.name} ${i.nameAlt}`, i.path, `${i.kind}${sep}${i.lede}`)),
     "",
-    zh ? "## 運動科技與自有產品（研發中）" : "## Sports tech and our own products (in the lab)",
+    zh ? "## 自有產品（研發中，尚未推出）" : "## Our own products (in the lab, not released)",
     "",
-    ...labItems(lang).map((i) => line(`${i.name} ${i.nameAlt}`, i.path, `${i.kind}, ${i.status}. ${i.lede}`)),
-    ...sport.offers.map((o) => `- ${o.name}${zh ? "：" : ": "}${o.body}`),
+    ...labItems(lang).map((i) => line(`${i.name} ${i.nameAlt}`, i.path, `${i.kind}${zh ? "，" : ", "}${i.status}${sep}${i.lede}`)),
+    "",
+    zh ? "## 運動科技：做過、學到的事" : "## Sports tech: what we’ve built and learned",
+    "",
+    ...sport.offers.map((o) => `- ${o.name}${sep}${o.body}`),
     "",
     zh ? "## 常見問題：軟體外包" : "## FAQ: working with us",
     "",
