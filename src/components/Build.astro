@@ -21,6 +21,7 @@ const b = t.build;
           <strong>{b.stackA}</strong>
           <span>{b.stackB}</span>
         </p>
+        <a class="btn btn-line more" href={`${t.path}services/`}>{b.more} <span aria-hidden="true">→</span></a>
       </div>
       <ul role="list" class="list">
         {
@@ -70,6 +71,9 @@ const b = t.build;
   }
   .stack span {
     color: var(--on-navy-2);
+  }
+  .more {
+    justify-self: start;
   }
   .list {
     display: grid;

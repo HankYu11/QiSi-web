@@ -27,9 +27,14 @@ const paths = l
     ? { zh: cases[slug!].zh.path, en: cases[slug!].en.path }
     : { zh: copy.zh.work.path, en: copy.en.work.path };
 const meta = l ? l.meta : c ? c.meta : t.work.meta;
+const crumbs = [
+  { name: lang === "zh" ? "奇斯科技" : "QI SI", path: t.path },
+  { name: t.workIndex.chapter, path: t.workIndex.path },
+  { name: l ? l.name : c ? c.name : t.work.name, path: paths[lang] },
+];
 ---
 
-<Base t={t} lang={lang} title={meta.title} description={meta.description} paths={paths}>
+<Base t={t} lang={lang} title={meta.title} description={meta.description} paths={paths} crumbs={crumbs}>
   <a class="skip" href="#main">{t.a11y.skip}</a>
   <Header t={t} lang={lang} paths={paths} />
   <main id="main">

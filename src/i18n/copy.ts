@@ -12,9 +12,9 @@ const en = {
   htmlLang: "en",
   path: "/en/",
   meta: {
-    title: "QI SI — Product studio in Taipei",
+    title: "QI SI (奇斯科技) — App, website and software development in Taipei",
     description:
-      "QI SI TECHNOLOGY is a product studio in Taipei. We design and build mobile apps, websites and SaaS products that work for our clients and for the people they serve, and stay responsible for them from the first sketch to the live release.",
+      "QI SI TECHNOLOGY (奇斯科技) is a product studio in Taipei. We design and build mobile apps, websites, SaaS and internal systems for clients, and sports tech of our own, and stay responsible for them from the first sketch to the live release.",
   },
   a11y: {
     skip: "Skip to content",
@@ -26,8 +26,9 @@ const en = {
   header: { cta: "Contact us" },
   nav: [
     { href: "work/", label: "Work" },
+    { href: "services/", label: "Services" },
+    { href: "sports-tech/", label: "Sports tech" },
     { href: "#process", label: "How we work" },
-    { href: "#build", label: "Services" },
   ],
   hero: {
     title: ["Where rare ideas", "go live."],
@@ -49,8 +50,8 @@ const en = {
   workIndex: {
     path: "/en/work/",
     meta: {
-      title: "Work — QI SI",
-      description: "Products QI SI has designed, built and shipped: a consumer app, the WAWA HOUSE fragrance shop, a court booking system and a scrap-car operations system.",
+      title: "Work: apps, websites and systems we’ve shipped — QI SI",
+      description: "Products QI SI has designed, built and shipped: a consumer app, the WAWA HOUSE fragrance shop, a court booking system and a scrap-car operations system, plus Spin Coach, our sports-tech app in testing.",
     },
     chapter: "Work",
     title: "Built, shipped, |and still shipping.",
@@ -105,6 +106,7 @@ const en = {
     intro: "We’re technology-agnostic. We choose the stack after we understand the problem and the people it’s for, never before.",
     stackA: "No house stack.",
     stackB: "The right one is an answer, not a starting point.",
+    more: "Services and how a project runs",
     items: [
       { name: "Mobile apps", body: "iOS and Android, from the first store release through every update after it." },
       { name: "Websites", body: "Marketing sites and web apps that load fast, read well and are easy to change." },
@@ -140,9 +142,9 @@ const zh: Copy = {
   htmlLang: "zh-Hant-TW",
   path: "/",
   meta: {
-    title: "奇斯科技 QI SI｜台北的產品工作室",
+    title: "奇斯科技 QI SI｜台北 App、網站與軟體開發",
     description:
-      "奇斯科技是台北的產品工作室，為客戶設計、開發 App、網站與 SaaS 產品。不只做出客戶要的，也做出客戶的使用者需要的，從第一張草圖一路負責到正式上線。",
+      "奇斯科技是台北的產品工作室，接受委託開發 App、網站、SaaS 與內部系統，也打造自己的運動科技產品。不只做出客戶要的，也做出客戶的使用者需要的，從第一張草圖一路負責到正式上線。",
   },
   a11y: {
     skip: "跳到主要內容",
@@ -154,8 +156,9 @@ const zh: Copy = {
   header: { cta: "聯絡我們" },
   nav: [
     { href: "work/", label: "案例" },
+    { href: "services/", label: "服務" },
+    { href: "sports-tech/", label: "運動科技" },
     { href: "#process", label: "工作方式" },
-    { href: "#build", label: "服務" },
   ],
   hero: {
     title: ["讓獨特的可能，", "在這裡上線。"],
@@ -175,8 +178,8 @@ const zh: Copy = {
   workIndex: {
     path: "/work/",
     meta: {
-      title: "案例｜奇斯科技 QI SI",
-      description: "奇斯科技設計、開發並上線的產品：消費者 App、泰香旺旺屋香氛選物店官網、羽球場預約系統，以及報廢車收購管理系統。",
+      title: "案例：App、網站與系統開發作品｜奇斯科技 QI SI",
+      description: "奇斯科技設計、開發並上線的產品：消費者 App、泰香旺旺屋香氛選物店官網、羽球場預約系統、報廢車收購管理系統，以及研發中的運動科技 App「旋轉教練」。",
     },
     chapter: "案例",
     title: "做出來、上線了，|持續更新中。",
@@ -231,6 +234,7 @@ const zh: Copy = {
     intro: "我們不綁定任何技術。先弄懂問題、弄懂要用它的人，再決定用什麼技術，這個順序不會反過來。",
     stackA: "沒有固定的技術棧。",
     stackB: "適合的技術是答案，不是起點。",
+    more: "服務內容與合作流程",
     items: [
       { name: "行動 App", body: "iOS 與 Android，從第一版上架，到之後的每一次更新。" },
       { name: "網站", body: "形象網站到網頁應用，載入快、讀起來舒服，之後要改也容易。" },

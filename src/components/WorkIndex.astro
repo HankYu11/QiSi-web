@@ -22,9 +22,13 @@ const items = workItems(lang);
 const lab = labItems(lang);
 const alt = lang === "zh" ? "en" : "zh-Hant-TW";
 const num = (n: number) => String(n + 1).padStart(2, "0");
+const crumbs = [
+  { name: lang === "zh" ? "奇斯科技" : "QI SI", path: t.path },
+  { name: x.chapter, path: x.path },
+];
 ---
 
-<Base t={t} lang={lang} title={x.meta.title} description={x.meta.description} paths={paths}>
+<Base t={t} lang={lang} title={x.meta.title} description={x.meta.description} paths={paths} crumbs={crumbs} pageType="CollectionPage">
   <a class="skip" href="#main">{t.a11y.skip}</a>
   <Header t={t} lang={lang} paths={paths} />
   <main id="main" class="wi">

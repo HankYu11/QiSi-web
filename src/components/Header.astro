@@ -138,7 +138,8 @@ const { t, lang, paths = { zh: "/", en: "/en/" } } = Astro.props;
     display: none;
   }
 
-  @media (max-width: 900px) {
+  /* four nav links + CTA + language switch need ~1040px in English; below that the menu folds */
+  @media (max-width: 1040px) {
     .hdr-in {
       height: 68px;
       gap: 12px;

@@ -1,0 +1,87 @@
+---
+// Navy band of measured numbers, with the note that says where they stop and a link to the full story.
+import { md } from "../i18n/md";
+import type { Landing } from "../i18n/landing";
+interface Props {
+  band: Landing["band"];
+}
+const { band } = Astro.props;
+---
+
+<section class="section band on-navy" aria-labelledby="band-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="band-title" class="t-h2" set:html={md(band.title)} />
+      <p class="t-lede muted">{band.intro}</p>
+    </div>
+    <ul role="list" class="proof-list">
+      {
+        band.items.map((p) => (
+          <li>
+            <span class="pn">{p.n}</span>
+            <span class="pl">{p.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="proof-note muted">{band.note}</p>
+    <a class="btn btn-line band-link" href={band.link.href}>
+      {band.link.label} <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .band-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 64px);
+    align-items: end;
+  }
+  .proof-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    margin-top: clamp(36px, 4vw, 56px);
+    padding-top: clamp(28px, 3vw, 40px);
+    border-top: 1px solid var(--line-navy);
+  }
+  .proof-list li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+  .pn {
+    font-weight: 900;
+    font-size: clamp(2.4rem, 1.6rem + 2.4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--orange);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pl {
+    color: var(--on-navy-2);
+    font-size: 0.98rem;
+  }
+  .proof-note {
+    margin-top: clamp(24px, 3vw, 40px);
+    font-size: 0.85rem;
+  }
+  .band-link {
+    margin-top: clamp(24px, 3vw, 36px);
+  }
+  @media (max-width: 960px) {
+    .band-head {
+      grid-template-columns: 1fr;
+    }
+    .proof-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 420px) {
+    .proof-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

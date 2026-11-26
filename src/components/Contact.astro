@@ -45,6 +45,15 @@ const addr = t.address.split(/(?<=區)/);
       <p class="muted">{addr.map((a) => <span class="keep">{a}</span>)}</p>
     </div>
     <ul role="list" class="f-links">
+      {
+        t.nav
+          .filter((n) => !n.href.startsWith("#"))
+          .map((n) => (
+            <li>
+              <a href={`${t.path}${n.href}`}>{n.label}</a>
+            </li>
+          ))
+      }
       <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
       <li><a href={paths.zh} lang="zh-Hant-TW" aria-current={lang === "zh" ? "true" : undefined} data-set-lang="zh">中文</a></li>
       <li><a href={paths.en} lang="en" aria-current={lang === "en" ? "true" : undefined} data-set-lang="en">English</a></li>

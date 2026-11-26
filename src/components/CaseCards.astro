@@ -1,10 +1,13 @@
 ---
 // Link cards to case studies; `exclude` leaves out the page you are on ("freshtogo" or a case slug),
 // `limit` keeps the first n, and `allLink` adds a link to the work index under the cards.
+// `ids` picks the cards and their order instead, and may name a product in the lab (drawn with its HUD, dashed edge).
 import Image from "./Img.astro";
+import SpinHud from "./SpinHud.astro";
 import type { Copy, Lang } from "../i18n/copy";
 import { moreWork } from "../i18n/cases";
-import { workItems } from "../i18n/workList";
+import { workItems, labItems, type WorkItem } from "../i18n/workList";
+import type { Lab } from "../i18n/lab";
 import { workThumbs as thumbs } from "../assets/workThumbs";
 interface Props {
   t: Copy;
@@ -13,12 +16,17 @@ interface Props {
   heading?: string;
   limit?: number;
   allLink?: boolean;
+  ids?: string[];
 }
-const { t, lang, exclude, heading, limit, allLink } = Astro.props;
+const { t, lang, exclude, heading, limit, allLink, ids } = Astro.props;
 const m = moreWork[lang];
-const items = workItems(lang)
-  .filter((i) => i.id !== exclude)
-  .slice(0, limit);
+type Card = WorkItem & { hud?: Lab["hud"] };
+const pool: Card[] = [...workItems(lang), ...labItems(lang)];
+const items: Card[] = ids
+  ? ids.map((id) => pool.find((i) => i.id === id)).filter((i): i is Card => !!i)
+  : workItems(lang)
+      .filter((i) => i.id !== exclude)
+      .slice(0, limit);
 ---
 
 <div class="cc">
@@ -27,17 +35,22 @@ const items = workItems(lang)
     {
       items.map((i) => (
         <li>
-          <a class="cc-card" href={i.path} data-spotlight>
-            <div class="cc-thumb" aria-hidden="true">
-              <Image src={thumbs[i.id as keyof typeof thumbs]} widths={[480, 720, 960]} sizes="(min-width: 900px) 600px, 92vw" alt="" />
+          <a class={`cc-card${i.hud ? " cc-lab" : ""}`} href={i.path} data-spotlight>
+            <div class={`cc-thumb${i.hud ? " cc-hud" : ""}`} aria-hidden="true">
+              {i.hud ? (
+                <SpinHud hud={i.hud} />
+              ) : (
+                <Image src={thumbs[i.id as keyof typeof thumbs]} widths={[480, 720, 960]} sizes="(min-width: 900px) 600px, 92vw" alt="" />
+              )}
               <span class="cc-frame" />
             </div>
             <div class="cc-text">
               <p class="cc-kind">{i.kind}</p>
               <h3 class="t-h3">{i.name}</h3>
+              {i.hud && <p class="cc-status">{i.status}</p>}
               <p class="muted">{i.lede}</p>
               <span class="cc-go">
-                {m.cta} <span aria-hidden="true">→</span>
+                {i.hud ? t.workIndex.labCta : m.cta} <span aria-hidden="true">→</span>
               </span>
             </div>
           </a>
@@ -132,6 +145,28 @@ const items = workItems(lang)
     font-weight: 700;
     font-size: 0.85rem;
     color: var(--orange-text);
+  }
+  /* a product still in the lab: its result screen instead of a screenshot, and a dashed edge (as on the work index) */
+  .cc-lab {
+    outline: 1.5px dashed var(--slate);
+    outline-offset: -1.5px;
+  }
+  .cc-hud {
+    display: grid;
+    place-items: center;
+    padding: clamp(14px, 2vw, 24px);
+  }
+  .cc-hud :global(.sh) {
+    width: min(100%, calc((100cqh - 2 * clamp(14px, 2vw, 24px)) * 2.05));
+  }
+  .cc-status {
+    justify-self: start;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.8rem;
   }
   .cc-go {
     margin-top: 8px;

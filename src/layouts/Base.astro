@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
-import type { Copy, Lang } from "../i18n/copy";
+import { EMAIL, copy, type Copy, type Lang } from "../i18n/copy";
+import { landings } from "../i18n/landing";
 
 interface Props {
   t: Copy;
@@ -10,6 +11,13 @@ interface Props {
   alternates?: boolean;
   /** this page's path in each language (defaults to the home page) */
   paths?: { zh: string; en: string };
+  /** trail from the home page to this page, for the BreadcrumbList */
+  crumbs?: { name: string; path: string }[];
+  /** the questions this page answers on screen, for FAQPage */
+  faq?: { q: string; a: string }[];
+  /** schema.org type of this page */
+  pageType?: string;
+  noindex?: boolean;
 }
 const {
   t,
@@ -18,9 +26,84 @@ const {
   description = t.meta.description,
   alternates = true,
   paths = { zh: "/", en: "/en/" },
+  crumbs,
+  faq,
+  pageType = "WebPage",
+  noindex = false,
 } = Astro.props;
 const site = Astro.site;
 const abs = (p: string) => (site ? new URL(p, site).href : p);
+
+// Structured data: one graph per page. The organisation and website nodes carry the same @id on every page, so
+// search engines and AI assistants merge them into one entity: who QI SI is, what it builds, where, and how to reach it.
+const home = abs("/");
+const pageUrl = abs(paths[lang]);
+const og = abs(lang === "zh" ? "/og-zh.png" : "/og-en.png");
+const svc = landings.services[lang];
+const knowsAbout = {
+  zh: ["軟體開發", "App 開發", "iOS 與 Android App", "網站開發", "SaaS 開發", "LINE 官方帳號與 LIFF 開發", "預約系統", "運動科技", "電腦視覺", "AI 輔助軟體開發"],
+  en: ["Software development", "Mobile app development", "iOS and Android apps", "Web development", "SaaS development", "LINE Official Account and LIFF development", "Booking systems", "Sports technology", "Computer vision", "AI-assisted software development"],
+}[lang];
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "Organization",
+    "@id": `${home}#org`,
+    name: "奇斯科技",
+    alternateName: ["QI SI", "QI SI TECHNOLOGY", "奇斯科技 QI SI"],
+    legalName: "QI SI TECHNOLOGY LIMITED",
+    url: home,
+    logo: { "@type": "ImageObject", url: abs("/apple-touch-icon.png"), width: 180, height: 180 },
+    image: og,
+    description: copy[lang].meta.description,
+    email: EMAIL,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "開封街2段39號1樓",
+      addressLocality: "萬華區",
+      addressRegion: "台北市",
+      postalCode: "108",
+      addressCountry: "TW",
+    },
+    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: EMAIL, availableLanguage: ["zh-Hant", "en"] },
+    knowsAbout,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: svc.chapter,
+      url: abs(svc.path),
+      itemListElement: svc.offers.map((o) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: o.name, description: o.body } })),
+    },
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${home}#website`,
+    url: home,
+    name: "奇斯科技",
+    alternateName: ["QI SI", "奇斯科技 QI SI"],
+    inLanguage: ["zh-Hant-TW", "en"],
+    publisher: { "@id": `${home}#org` },
+  },
+];
+if (alternates) {
+  graph.push({
+    "@type": faq ? [pageType, "FAQPage"] : pageType,
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: t.htmlLang,
+    isPartOf: { "@id": `${home}#website` },
+    about: { "@id": `${home}#org` },
+    primaryImageOfPage: og,
+    breadcrumb: crumbs ? { "@id": `${pageUrl}#breadcrumb` } : undefined,
+    mainEntity: faq?.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  });
+  if (crumbs)
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.path) })),
+    });
+}
 ---
 
 <!doctype html>
@@ -30,6 +113,7 @@ const abs = (p: string) => (site ? new URL(p, site).href : p);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex" : "max-image-preview:large"} />
     <meta name="theme-color" content="#1b2850" />
     <meta name="color-scheme" content="light" />
     <link rel="preload" href="/fonts/noto-sans-tc-qisi-900.woff2" as="font" type="font/woff2" crossorigin />
@@ -47,6 +131,7 @@ const abs = (p: string) => (site ? new URL(p, site).href : p);
       )
     }
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="奇斯科技 QI SI" />
     {site && <meta property="og:url" content={abs(paths[lang])} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -56,22 +141,7 @@ const abs = (p: string) => (site ? new URL(p, site).href : p);
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: "QI SI TECHNOLOGY LIMITED",
-        alternateName: ["奇斯科技", "QI SI"],
-        url: site ? site.href : undefined,
-        email: "support@handyla.co",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "開封街2段39號1樓",
-          addressLocality: "萬華區",
-          addressRegion: "台北市",
-          postalCode: "108",
-          addressCountry: "TW",
-        },
-      })}
+      set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c")}
     />
     <script is:inline>
       document.documentElement.classList.add("js");

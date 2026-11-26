@@ -27,3 +27,14 @@ jobs:
           channelId: live
           projectId: freshtogo-e52a1
           target: prod
+      # Tell Bing (which also feeds ChatGPT search and Copilot), Yandex, Naver and Seznam that the pages changed.
+      # The key file public/2657c5fd653197ce5ed0fc2a9bab87ee.txt proves the site is ours.
+      # Google doesn't use IndexNow: it reads the sitemap submitted in Search Console.
+      # A failure here never fails the deploy.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed -e 's/<[^>]*>//g' | jq -R . | jq -sc .)
+          curl -sS -m 30 -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"qisi.handyla.co\",\"key\":\"2657c5fd653197ce5ed0fc2a9bab87ee\",\"keyLocation\":\"https://qisi.handyla.co/2657c5fd653197ce5ed0fc2a9bab87ee.txt\",\"urlList\":$urls}"
