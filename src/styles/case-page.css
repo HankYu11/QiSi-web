@@ -1,5 +1,5 @@
 /* Styles shared by the case-study pages. Each page's article carries a marker class
-   (cp-case: CaseStudy.astro, cp-lab: SpinCoach.astro, cp-ftg: Work.astro), and each rule lists only the
+   (cp-case: CaseStudy.astro, cp-lab: PaddleBro.astro, cp-ftg: Work.astro), and each rule lists only the
    pages that use it, so a page never picks up another page's rule. `:is(.cp-…) .x` has the same specificity
    as the component-scoped `.x` it replaces; this sheet is loaded before the components' own styles. */
 

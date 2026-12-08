@@ -1,10 +1,12 @@
 ---
-// 旋轉教練 / Spin Coach: QI SI's own product, still a prototype (copy: src/i18n/lab.ts).
+// PaddleBro 拍檔: QI SI's own product, still a prototype (copy: src/i18n/lab.ts).
 import Image from "./Img.astro";
 import Chapter from "./Chapter.astro";
 import "../styles/case-page.css";
 import Grain from "./Grain.astro";
 import SpinHud from "./SpinHud.astro";
+import PaddleReplay from "./PaddleReplay.astro";
+import PaddleProgress from "./PaddleProgress.astro";
 import { md } from "../i18n/md";
 import type { Copy, Lang } from "../i18n/copy";
 import type { Lab } from "../i18n/lab";
@@ -40,7 +42,7 @@ const { t, lang, c } = Astro.props;
           c.facts.map((f) => (
             <div>
               <dt>{f.k}</dt>
-              <dd class="keep">{f.v}</dd>
+              <dd class="keep" set:html={md(f.v)} />
             </div>
           ))
         }
@@ -70,6 +72,31 @@ const { t, lang, c } = Astro.props;
         ))
       }
     </ol>
+  </section>
+
+  <section class="wrap paddle-wrap" aria-labelledby="paddle-title">
+    <div class="paddle-head">
+      <h2 id="paddle-title" class="t-h2" set:html={md(c.contactTitle)} />
+      <div class="paddle-body">
+        {c.contactBody.map((p) => <p class="muted">{p}</p>)}
+      </div>
+    </div>
+    <figure class="stage">
+      <div class="stage-in">
+        <PaddleReplay r={c.replay} label={c.alts.replay} />
+      </div>
+      <figcaption>{c.replayCaption}</figcaption>
+    </figure>
+    <ul role="list" class="points">
+      {
+        c.contactPoints.map((p) => (
+          <li data-reveal>
+            <h3 class="t-h3">{p.k}</h3>
+            <p class="muted">{p.v}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="wrap duo" aria-labelledby="split-title">
@@ -110,7 +137,20 @@ const { t, lang, c } = Astro.props;
     </figure>
   </section>
 
-  <section class="wrap duo flip" aria-labelledby="mark-title">
+  <section class="wrap duo flip" aria-labelledby="players-title">
+    <div class="duo-text">
+      <h2 id="players-title" class="t-h3 big">{c.playersTitle}</h2>
+      <p class="muted">{c.playersBody}</p>
+    </div>
+    <figure class="prog">
+      <div class="prog-in">
+        <PaddleProgress p={c.progress} label={c.alts.progress} />
+      </div>
+      <figcaption>{c.progressCaption}</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap duo" aria-labelledby="mark-title">
     <div class="duo-text">
       <h2 id="mark-title" class="t-h3 big">{c.markTitle}</h2>
       <p class="muted">{c.markBody}</p>
@@ -276,6 +316,41 @@ const { t, lang, c } = Astro.props;
     color: var(--on-navy-2);
   }
 
+  /* ---- the contact and the paddle ---- */
+  .paddle-wrap {
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+  .paddle-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(20px, 4vw, 64px);
+    align-items: start;
+  }
+  .paddle-body {
+    display: grid;
+    gap: 14px;
+    max-width: 40em;
+  }
+  .paddle-wrap .stage-in {
+    max-width: 1040px;
+  }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(24px, 3vw, 32px);
+  }
+  .points li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: clamp(22px, 2.4vw, 32px);
+    border-radius: calc(var(--radius) * 1.2);
+    background: var(--white);
+    /* an inset bar, not a border-top, which tapers into the rounded corners */
+    box-shadow: inset 0 4px 0 var(--orange);
+  }
+
   /* ---- steps ---- */
   .steps-wrap {
     padding-block: clamp(80px, 9vw, 136px) clamp(40px, 5vw, 72px);
@@ -382,6 +457,17 @@ const { t, lang, c } = Astro.props;
     width: clamp(72px, 9vw, 120px);
     filter: drop-shadow(0 12px 18px #1b285033);
   }
+  .prog {
+    display: grid;
+    gap: 14px;
+  }
+  /* on the same navy stage as the other two app screens */
+  .prog-in {
+    padding: clamp(14px, 2.4vw, 32px);
+    border-radius: calc(var(--radius) * 1.6);
+    background: var(--navy);
+  }
+  .prog figcaption,
   .mark figcaption {
     font-size: 0.82rem;
     color: var(--slate);
@@ -522,6 +608,7 @@ const { t, lang, c } = Astro.props;
   }
   @media (max-width: 1000px) {
     .op-grid,
+    .paddle-head,
     .proof-head,
     .story-head,
     .duo,
@@ -531,7 +618,8 @@ const { t, lang, c } = Astro.props;
     .duo.flip .duo-text {
       order: 0;
     }
-    .surfaces {
+    .surfaces,
+    .points {
       grid-template-columns: 1fr;
     }
   }

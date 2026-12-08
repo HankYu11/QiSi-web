@@ -1,0 +1,92 @@
+---
+// PaddleBro's progress screen for one kind of serve, redrawn from the app's 0.19 screen with its own sample data:
+// each practice's average as a line, its top serve as a dot.
+import type { Lab } from "../i18n/lab";
+interface Props {
+  p: Lab["progress"];
+  label: string;
+}
+const { p, label } = Astro.props;
+const LO = 1500;
+const HI = 3000;
+const x0 = 92;
+const x1 = 404;
+const yTop = 104;
+const yBot = 262;
+const y = (v: number) => yBot - ((v - LO) / (HI - LO)) * (yBot - yTop);
+// one point sits at the start rather than dividing by zero
+const x = (i: number) => x0 + (p.points.length > 1 ? (i * (x1 - x0)) / (p.points.length - 1) : 0);
+const fmt = (n: number) => n.toLocaleString("en-US");
+const line = p.points.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(d.avg).toFixed(1)}`).join(" ");
+const last = p.points[p.points.length - 1];
+const lastX = x(p.points.length - 1);
+---
+
+<svg class="pg" viewBox="0 0 480 316" role="img" aria-label={label}>
+  <rect x="1" y="1" width="478" height="314" rx="18" fill="#101319" stroke="#262c37" stroke-width="2"></rect>
+  <text x="26" y="46" class="crumb"><tspan class="am">{p.crumb[0]}</tspan><tspan class="dim" dx="8">/ {p.crumb[1]}</tspan></text>
+  <g class="lg">
+    <path d="M26 74 h18" stroke="#f2f5f7" stroke-width="3"></path>
+    <text x="52" y="80">{p.avg}</text>
+    <circle cx="150" cy="74" r="6" fill="#f5b942"></circle>
+    <text x="164" y="80">{p.top}</text>
+  </g>
+  {
+    [1500, 2000, 2500, 3000].map((v) => (
+      <g class="ax">
+        <path d={`M${x0 - 12} ${y(v)} H${x1 + 12}`} stroke="#ffffff14" />
+        <text x={x0 - 16} y={y(v) + 6} text-anchor="end">
+          {fmt(v)}
+        </text>
+      </g>
+    ))
+  }
+  {
+    p.points.map((d, i) => (
+      <text class="ax" x={x(i)} y="294" text-anchor="middle">
+        {d.d}
+      </text>
+    ))
+  }
+  <path d={line} fill="none" stroke="#f2f5f7" stroke-width="3" stroke-linejoin="round"></path>
+  {p.points.map((d, i) => <circle cx={x(i)} cy={y(d.avg)} r="4.5" fill="#f2f5f7" />)}
+  {p.points.map((d, i) => <circle cx={x(i)} cy={y(d.top)} r="6.5" fill="#f5b942" />)}
+  <text x={lastX + 12} y={y(last.top) + 6} class="val am">{fmt(last.top)}</text>
+  <text x={lastX + 12} y={y(last.avg) + 6} class="val">{fmt(last.avg)}</text>
+</svg>
+
+<style>
+  .pg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", "QiSi Sans", "Noto Sans TC", monospace;
+  }
+  .crumb {
+    font: 700 22px var(--font);
+  }
+  .am {
+    fill: #f5b942;
+  }
+  .dim {
+    fill: #aab3bd;
+    font-weight: 400;
+  }
+  .lg text {
+    font: 400 18px var(--font);
+    fill: #aab3bd;
+  }
+  .ax text,
+  text.ax {
+    font: 400 17px var(--mono);
+    fill: #8c96a1;
+  }
+  .val {
+    font: 700 18px var(--mono);
+    fill: #f2f5f7;
+  }
+  .val.am {
+    fill: #f5b942;
+  }
+</style>
