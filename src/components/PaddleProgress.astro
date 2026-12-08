@@ -14,7 +14,8 @@ const x1 = 404;
 const yTop = 104;
 const yBot = 262;
 const y = (v: number) => yBot - ((v - LO) / (HI - LO)) * (yBot - yTop);
-const x = (i: number) => x0 + (i * (x1 - x0)) / (p.points.length - 1);
+// one point sits at the start rather than dividing by zero
+const x = (i: number) => x0 + (p.points.length > 1 ? (i * (x1 - x0)) / (p.points.length - 1) : 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
 const line = p.points.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(d.avg).toFixed(1)}`).join(" ");
 const last = p.points[p.points.length - 1];
