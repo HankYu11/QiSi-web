@@ -15,7 +15,8 @@ const bid = `sh-ball-${uid}`;
 const sid = `sh-shade-${uid}`;
 ---
 
-<div class="sh" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
+<!-- "keep": the build step that marks Chinese word breaks leaves the app's labels whole (Chrome breaks at <wbr> even under nowrap) -->
+<div class="sh keep" role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : "true"}>
   <div class="scr">
     <svg class="cam" viewBox="0 0 600 450" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
       <defs>
@@ -28,11 +29,13 @@ const sid = `sh-shade-${uid}`;
       <rect width="600" height="450" fill={`url(#${gid})`}></rect>
       <path d="M-10 330 L470 304" stroke="#4a5a68" stroke-width="3"></path>
       <path d="M250 318 L250 286" stroke="#4a5a68" stroke-width="3"></path>
-      <path class="arc" d="M60 236 Q 160 130 290 300 Q 350 240 440 256" fill="none" stroke="#5ff2ff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"></path>
+      <!-- a serve: it bounces on the server's half first, clears the net (x 250), then bounces on the far half -->
+      <path class="arc" d="M60 236 Q 110 230 170 313 Q 250 236 370 302 Q 410 272 450 264" fill="none" stroke="#5ff2ff" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"></path>
       <circle cx="60" cy="236" r="6" fill="#e9f6f8" opacity=".3"></circle>
-      <circle cx="140" cy="176" r="6" fill="#e9f6f8" opacity=".5"></circle>
-      <circle cx="215" cy="198" r="6" fill="#e9f6f8" opacity=".7"></circle>
-      <circle class="b" cx="290" cy="300" r="7" fill="#fff"></circle>
+      <circle cx="113" cy="252" r="6" fill="#e9f6f8" opacity=".45"></circle>
+      <circle cx="170" cy="313" r="6" fill="#e9f6f8" opacity=".6"></circle>
+      <circle cx="250" cy="273" r="6" fill="#e9f6f8" opacity=".75"></circle>
+      <circle class="b" cx="312" cy="278" r="7" fill="#fff"></circle>
     </svg>
     <p class="st"><i></i>{hud.status}</p>
     <div class="col">
@@ -131,7 +134,7 @@ const sid = `sh-shade-${uid}`;
     display: flex;
     align-items: center;
     gap: calc(1.2 * var(--u));
-    font-size: calc(1.7 * var(--u));
+    font-size: max(calc(1.7 * var(--u)), 11px);
     font-weight: 700;
   }
   .st i {
@@ -149,9 +152,10 @@ const sid = `sh-shade-${uid}`;
     align-items: flex-end;
     text-align: right;
   }
+  /* small labels keep at least 11px wherever the frame is drawn small */
   .meta,
   .unit {
-    font-size: calc(1.2 * var(--u));
+    font-size: max(calc(1.45 * var(--u)), 11px);
     color: var(--dim);
     letter-spacing: 0.24em;
     white-space: nowrap;
@@ -195,7 +199,7 @@ const sid = `sh-shade-${uid}`;
     border: max(1px, calc(0.14 * var(--u))) solid var(--amber);
     border-radius: calc(1 * var(--u));
     color: var(--amber);
-    font-size: calc(1.45 * var(--u));
+    font-size: max(calc(1.5 * var(--u)), 11px);
     letter-spacing: 0.18em;
     white-space: nowrap;
   }
@@ -210,7 +214,7 @@ const sid = `sh-shade-${uid}`;
     margin-top: calc(2 * var(--u));
     padding-top: calc(1.4 * var(--u));
     border-top: 1px solid #1f4a52;
-    font-size: calc(1.4 * var(--u));
+    font-size: max(calc(1.5 * var(--u)), 11px);
     letter-spacing: 0.04em;
     color: #d8e4e6;
     white-space: nowrap;
@@ -231,7 +235,7 @@ const sid = `sh-shade-${uid}`;
     clip-path: polygon(14% 0, 86% 0, 100% 50%, 86% 100%, 14% 100%, 0 50%);
     color: var(--coral);
     font-weight: 700;
-    font-size: calc(1.6 * var(--u));
+    font-size: max(calc(1.6 * var(--u)), 11px);
     letter-spacing: 0.4em;
     position: relative;
     isolation: isolate;
@@ -272,21 +276,22 @@ const sid = `sh-shade-${uid}`;
     line-height: 1.1;
   }
   .cl small {
-    font-size: calc(1.15 * var(--u));
+    font-size: max(calc(1.35 * var(--u)), 11px);
     color: #aab3bd;
     letter-spacing: 0.2em;
   }
   .cl b {
     font-family: var(--font);
-    font-size: calc(1.8 * var(--u));
+    font-size: max(calc(1.8 * var(--u)), 12px);
     letter-spacing: 0.02em;
     color: var(--amber);
   }
   /* on a narrow screen the camera goes and the readout fills the phone, twice the size */
+  /* (the readout sets the height here: with the text's minimum sizes a fixed frame could cut its last row) */
   @container (max-width: 480px) {
     .scr {
       --u: 2.05cqw;
-      aspect-ratio: 10 / 7.6;
+      aspect-ratio: auto;
     }
     .cam,
     .st,
@@ -295,17 +300,17 @@ const sid = `sh-shade-${uid}`;
       display: none;
     }
     .col {
-      left: 7%;
-      right: 7%;
-      top: 7%;
+      position: relative;
+      inset: auto;
+      padding: 7% 7% 6%;
     }
     .meta,
     .unit,
     .best {
-      font-size: max(calc(1.4 * var(--u)), 10px);
+      font-size: max(calc(1.45 * var(--u)), 12px);
     }
     .watch {
-      font-size: max(calc(1.5 * var(--u)), 10px);
+      font-size: max(calc(1.6 * var(--u)), 12px);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
