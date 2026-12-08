@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
 import Work from "./Work.astro";
 import CaseStudy from "./CaseStudy.astro";
-import SpinCoach from "./SpinCoach.astro";
+import PaddleBro from "./PaddleBro.astro";
 import CaseCards from "./CaseCards.astro";
 import Contact from "./Contact.astro";
 import Effects from "./Effects.astro";
@@ -33,7 +33,7 @@ const meta = l ? l.meta : c ? c.meta : t.work.meta;
   <a class="skip" href="#main">{t.a11y.skip}</a>
   <Header t={t} lang={lang} paths={paths} />
   <main id="main">
-    {l ? <SpinCoach t={t} lang={lang} c={l} /> : c ? <CaseStudy t={t} lang={lang} c={c} /> : <Work t={t} lang={lang} />}
+    {l ? <PaddleBro t={t} lang={lang} c={l} /> : c ? <CaseStudy t={t} lang={lang} c={c} /> : <Work t={t} lang={lang} />}
     <nav class="next" aria-label={moreWork[lang].title}>
       <div class="wrap">
         <CaseCards t={t} lang={lang} exclude={lab ?? slug ?? "freshtogo"} heading={moreWork[lang].title} limit={2} />

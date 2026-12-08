@@ -4,6 +4,12 @@
     "public": "dist",
     "ignore": ["firebase.json", "**/.DS_Store", "**/node_modules/**"],
     "trailingSlash": true,
+    "redirects": [
+      { "source": "/work/spin-coach", "destination": "/work/paddlebro/", "type": 301 },
+      { "source": "/work/spin-coach/", "destination": "/work/paddlebro/", "type": 301 },
+      { "source": "/en/work/spin-coach", "destination": "/en/work/paddlebro/", "type": 301 },
+      { "source": "/en/work/spin-coach/", "destination": "/en/work/paddlebro/", "type": 301 }
+    ],
     "headers": [
       {
         "source": "/_astro/**",

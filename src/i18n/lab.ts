@@ -1,69 +1,132 @@
-// Copy for 旋轉教練 / Spin Coach, QI SI's own product, still a prototype in testing.
-// Facts trace to the project repository (experiments/04-live-coach README and research/, experiments/05-ball-marker),
-// counted November 2026, and to the owner's measurement notes from the 15 Nov 2026 sessions:
-// answers in about 1.1 s (median of 14 clear serves), spin within about 5% of a frame-by-frame count on 4 serves,
-// 18 of 18 real serves recorded and no real serve among the skipped clips (experiments/04-live-coach/research/
-// missed-serves-2026-11-15.md; home setup, serving against a wall), 14 of them read clearly. Marking tools: not printed yet.
-// The result screen in the illustration is redrawn from a real app screenshot (0.13.24, a real serve's clip replayed):
-// 2,710 RPM, strong backspin, 42 / 9 / 13 rev/s. 0.1 took 9–16 s a serve (README, 'What 0.1 showed'). Keep it redrawn, not pasted, so it survives the app's redesigns.
-// Not public: pricing, partners, government contacts, team size, the company's district. The coach mode is planned only.
+// Copy for PaddleBro 拍檔 (until December 2026: 旋轉教練 / Spin Coach), QI SI's own product, still a prototype in testing.
+// Facts trace to the project repository (experiments/04-live-coach: README up to 0.19.25, research/, ios/docs/STATUS.md;
+// experiments/05-ball-marker), read 8 Dec 2026:
+// - answers in about 1.1 s (median of 14 clear serves), spin within about 5% of a frame-by-frame count on 4 serves,
+//   18 of 18 real serves recorded and no real serve among the skipped clips (15 Nov 2026 sessions at home, serving
+//   against a wall; research/missed-serves-2026-11-15.md), 14 of them read clearly. 0.1 took 9–16 s a serve.
+// - the contact: 105 of 109 club serves (30 Nov, 1 Dec) shown within 3 frames of the contact marked frame by frame,
+//   64 by the rules alone (README 0.19.25: the app's own Kotlin run on the desktop with the phone's flights). The judge
+//   is six 3x3 convolutions, 53 k weights, 106 KB, trained on 152 marked serves, on by default (0.19.9).
+// - the paddle: a flat blade 150 mm across fitted on the contact frame, its tilt from flat by the phone's gravity, its
+//   distance from the ball's real size (toss and body pose) (0.15.5, 0.18.7, 0.18.8). About 10° off the angle the blade
+//   marked by eye implies, on the 18 serves of 26 Nov with a blade in view (0.18.8); it reads the tilt, not open or
+//   closed, and one picture can't tell a face tipped toward the camera from one tipped away. The 22° in the replay
+//   illustration is an example (it is the app's own screenshot tests' value), and the caption says so.
+// - WATCH (0.19.6), frames 4 ms apart; players and progress (0.17.0, 0.19.0–0.19.2); ten kinds of serve and the ball drawn
+//   turning slowed 55 times (0.19.5); the voice and screens in 中文 (0.19.4, 0.19.7); no cloud AI calls (0.15.1; the
+//   developer's tools can still share test clips, so the page doesn't say no frame ever leaves the phone); the engine in
+//   Kotlin, identical answers to engine.js on 126 test captures, real and simulated, shared with iOS (0.18.0); the
+//   iPhone app built and launched at 0.19.8, nothing past launch checked (ios/docs/STATUS.md).
+// - the screens in the illustrations are redrawn from the app's 0.19 screens (its screenshot tests), in the page's
+//   language. The result screen carries a real serve's reading: 2,710 RPM, strong backspin (0.13.24, a real serve's clip
+//   replayed). The progress chart's numbers are the app's own sample data, labelled as such. Keep them redrawn, not
+//   pasted: they follow the app's redesigns, and the real frames show players, who stay off the site.
+// - marking tools: not printed yet (05-ball-marker README).
+// Not public: pricing, partners, the club's name, government contacts, team size, the company's district.
 
 import type { Lang } from "./copy";
 
-export type LabSlug = "spin-coach";
+export type LabSlug = "paddlebro";
 
-const HUD = {
+// The app's free-practice readout after one serve, played as a guest (nothing saved), in the page's language.
+const hudEn = {
   status: "READY: SERVE",
   meta: "SERVE 01",
-  rpm: "2710",
-  // the app's scale runs to about 3,750 RPM (0.9.0 notes); 2,710 fills about 72% of it
-  scaleMax: 3750,
+  rpm: "2,710",
   unit: "RPM",
-  scaleFrom: "NO SPIN",
   type: "STRONG BACKSPIN",
-  sub: "off the bat",
-  unitSplit: "REV/S",
-  split: [
-    ["BACKSPIN", 42],
-    ["SIDE RIGHT", 9],
-    ["GYRO", 13],
-  ] as [string, number][],
-  button: "START",
+  watch: "WATCH SERVE 1",
+  best: ["best backspin", "2,710"] as [string, string],
+  stop: "STOP",
+  chip: ["NOT SAVED", "Guest"] as [string, string],
+};
+const hudZh: typeof hudEn = {
+  status: "準備好了：發球",
+  meta: "第 1 球",
+  rpm: "2,710",
+  unit: "RPM",
+  type: "強烈下旋",
+  watch: "重播第 1 球",
+  best: ["最高 下旋", "2,710"],
+  stop: "停止",
+  chip: ["不記錄", "訪客"],
 };
 
+// The replay (WATCH) at the contact frame, the app's own labels.
+const replayEn = {
+  title: "Your serve at contact",
+  chip: "CONTACT · 0 ms",
+  blade: "BLADE 22° FROM FLAT",
+  spin: "BACKSPIN",
+  brush: "BRUSH",
+  slowmo: "240 FPS · SLOW-MO",
+  drawing: "◉ DRAWING ON",
+  zoom: "ZOOM 2× · BALL",
+  contact: "CONTACT",
+  step: "◀ ▶ STEP ONE FRAME (4 ms)",
+  statK: "Blade angle",
+  statV: "22° from flat",
+};
+const replayZh: typeof replayEn = {
+  title: "這一球，觸球的瞬間",
+  chip: "觸球 · 0 毫秒",
+  blade: "拍面離水平 22°",
+  spin: "下旋",
+  brush: "摩擦",
+  slowmo: "240 FPS · 慢動作",
+  drawing: "◉ 標示：開",
+  zoom: "放大 2× · 球",
+  contact: "觸球",
+  step: "◀ ▶ 一次一格（4 毫秒）",
+  statK: "拍面角度",
+  statV: "離水平 22°",
+};
+
+// Players and progress: one kind of serve over five practices (the app's sample data).
+const progressPoints = [
+  { d: "11/3", avg: 1940, top: 2400 },
+  { d: "11/10", avg: 1980, top: 2560 },
+  { d: "11/15", avg: 2050, top: 2600 },
+  { d: "11/17", avg: 2110, top: 2760 },
+  { d: "11/22", avg: 2240, top: 2940 },
+];
+const progressEn = { crumb: ["PROGRESS", "Backspin"] as [string, string], avg: "Average", top: "Top serve", points: progressPoints };
+const progressZh: typeof progressEn = { crumb: ["進度", "下旋"], avg: "平均", top: "最高的一球", points: progressPoints };
+
 const en = {
-  slug: "spin-coach" as LabSlug,
-  path: "/en/work/spin-coach/",
+  slug: "paddlebro" as LabSlug,
+  path: "/en/work/paddlebro/",
   meta: {
-    title: "Spin Coach (旋轉教練): a phone that reads your serve — QI SI",
+    title: "PaddleBro (拍檔): a phone that reads your serve — QI SI",
     description:
-      "QI SI’s own product in development: a phone beside the table films each table-tennis serve in 240 fps slow motion and says, within seconds, how much spin it had and why.",
+      "QI SI’s own product in development: a phone beside the table films each table-tennis serve in 240 fps slow motion, says how much spin it had, and replays the contact with the paddle’s angle.",
   },
   card: {
     kind: "Our own product · Mobile app",
-    lede: "A phone beside the table watches your serve and says, in about a second, how much spin it had, and why when it had little.",
+    lede: "A phone beside the table watches your serve, says in about a second how much spin it had, and shows the paddle at the moment it met the ball.",
   },
   chapter: "In the lab",
-  name: "Spin Coach",
-  nameAlt: "旋轉教練",
+  name: "PaddleBro",
+  nameAlt: "拍檔",
   status: "Prototype in testing",
   tagline: "Learn table tennis serves |with just your phone.",
   summary:
-    "Spin decides a serve, and nobody can see it: a beginner can’t tell whether a serve had backspin, let alone why it didn’t. Spin Coach is our own product. A phone on a stand beside the table films every serve in 240 fps slow motion, finds the ball, measures how fast and which way it turned, and says the result out loud before the player picks up the next ball. Everything is measured on the phone.",
+    "Spin decides a serve, and nobody can see it: a beginner can’t tell whether a serve had backspin, let alone why it didn’t. PaddleBro is our own product. A phone on a stand beside the table films every serve in 240 fps slow motion, measures how fast and which way the ball turned, and says the result out loud before the player picks up the next ball. Then it can replay the moment of contact and read the angle of the paddle’s face. Everything is measured on the phone, with no cloud service.",
   facts: [
-    { k: "We built", v: "The app, the spin-measuring engine, designs for 3D-printable ball-marking tools" },
-    { k: "Status", v: "Prototype, version 0.13. Not available to download yet." },
-    { k: "Tested on", v: "Android (Pixel 8)" },
+    { k: "We built", v: "The app, the spin-measuring engine, contact and paddle detection, designs for 3D-printable ball-marking tools" },
+    { k: "Status", v: "Prototype, version 0.19. Not available to download yet." },
+    { k: "Tested on", v: "Android (Pixel 8). An iPhone version is built, not tested yet." },
     { k: "Camera", v: "1920×1080 at 240 frames a second" },
+    { k: "Languages", v: "Chinese (Taiwan) and English, on screen and spoken" },
   ],
   stageCaption:
-    "Illustration of the result screen, redrawn from the real app (English UI). The numbers are one real serve’s reading.",
-  hud: HUD,
+    "Illustration of the result screen, redrawn from the real app (English UI). The number is one real serve’s reading.",
+  hud: hudEn,
   stepsTitle: "From serve to answer, |in about a second",
   steps: [
     {
       title: "Set the phone up",
-      body: "A stand beside the table, level with the net. The app opens the camera’s slow-motion mode at 240 frames a second, the same mode the camera app uses, and its setup advice says when to move closer.",
+      body: "A stand beside the table, level with the net. The app opens the camera’s slow-motion mode at 240 frames a second, finds the table, and says when to move closer or tilt the phone.",
     },
     {
       title: "See the serve",
@@ -75,12 +138,34 @@ const en = {
     },
     {
       title: "Say it out loud",
-      body: "Rate, type and strength, spoken, so the player never has to walk to the phone. When a serve has little spin, the app says why: “You pushed the ball instead of brushing it.”",
+      body: "Rate, type and strength, spoken in Chinese or English, so the player never has to walk to the phone: “Ready. Strong backspin, 27 hundred.” A serve it couldn’t read gets a reason: “Not read. Add more light.”",
     },
   ],
+  contactTitle: "The paddle, |at the moment of contact",
+  contactBody: [
+    "Spin is made in the few thousandths of a second the paddle touches the ball, too fast for anyone to see. Once a serve is read, one tap replays it around the contact, frame by frame, 4 ms apart.",
+    "The app follows the ball back from its flight to the paddle, and a small model picks the frame where they meet. On that frame it fits the paddle’s blade, 15 cm across, and reads how far the face is tilted from flat: the ball’s real size gives the distance, the phone’s own sense of gravity gives level. The outline, the angle, the ball’s path and its spin are drawn over the frame.",
+  ],
+  contactPoints: [
+    {
+      k: "The contact",
+      v: "A 106 KB model, trained on serves marked frame by frame, looks at the frames around each place the ball could be and picks the hit.",
+    },
+    {
+      k: "The paddle’s angle",
+      v: "How far the face is tilted from flat at the hit. It doesn’t yet tell an open face from a closed one, and in one picture a face tipped toward the camera and one tipped away look the same.",
+    },
+    {
+      k: "On the phone",
+      v: "Both run in the app’s own code, on the phone. No cloud AI is called, and no frame has to leave the phone to be measured.",
+    },
+  ],
+  replay: replayEn,
+  replayCaption:
+    "Illustration of the replay screen, redrawn from the real app without the player (English UI). The angle is an example.",
   splitTitle: "One number isn’t enough",
   splitBody:
-    "Two serves at 2,700 RPM can behave nothing alike. The app splits the spin into three parts around three axes: backspin, end over end, which makes the ball stop or come back; sidespin, which bends it; and gyro, the corkscrew turn along the flight that does little until the bounce.",
+    "Two serves at 2,700 RPM can behave nothing alike. The engine splits the spin around three axes: backspin, end over end, which makes the ball stop or come back; sidespin, which bends it; and gyro, the corkscrew turn along the flight that does little until the bounce. From the split the app names the serve, one of ten kinds, and draws the ball turning the way it turned, slowed 55 times.",
   axes: {
     label: "A ball in flight with its three spin axes: backspin end over end, sidespin around the vertical, gyro along the flight.",
     back: "Backspin",
@@ -88,6 +173,11 @@ const en = {
     gyro: "Gyro",
     note: "Illustration.",
   },
+  playersTitle: "Every player’s serves, kept",
+  playersBody:
+    "At a club, one phone serves a whole group. START asks who’s serving, and every serve the app reads is kept for that player, on the phone, sorted by its kind of spin. A coach opens a player and sees each kind of serve as a curve: the average and the top serve of every practice, with that practice’s top and lowest serves ready to replay. A guest’s serves aren’t kept.",
+  progress: progressEn,
+  progressCaption: "Illustration of the progress screen, redrawn from the real app. Sample data.",
   markTitle: "The marking, and the tools for it",
   markBody:
     "A plain ball’s turn is invisible, so the ball is marked: the black half gives the spin over a full turn, a coloured dot seen in a few frames gives it from a quarter turn. Marking by hand is slow and uneven, so we designed 3D-printed tools: a cup that holds the ball to its middle, a tray for a batch, and a stencil for the dots.",
@@ -95,15 +185,15 @@ const en = {
   markNote: "3D renders of the tool designs; not printed yet.",
   proofTitle: "Measured on real serves",
   proofIntro:
-    "We check readings against slow-motion frames we count ourselves. These are early numbers from testing, and we say where they stop.",
+    "We check readings against slow-motion frames we go through one by one. These are early numbers from testing, and we say where they stop.",
   proof: [
     { n: "1.1 s", label: "median time from the serve to the answer (14 clear serves)" },
-    { n: "5%", label: "within this of a frame-by-frame count, on 4 real serves" },
-    { n: "18 / 18", label: "real serves recorded across three sessions; none of the clips the app skipped held a serve" },
-    { n: "16 s", label: "the slowest wait in the first version, down to a 1.1 s median now" },
+    { n: "5%", label: "spin within this of a frame-by-frame count, on 4 real serves" },
+    { n: "105/109", label: "serves filmed at a club with the contact found within 3 frames (12 ms); 64 before the model" },
+    { n: "18/18", label: "real serves recorded across three sessions; none of the clips the app skipped held a serve" },
   ],
   proofNote:
-    "Measured in November 2026 on one Pixel 8, at home, serving against a wall with no table. 14 of the 18 serves read clearly; making more of them readable is the work in progress.",
+    "Answer time and spin: November 2026, one Pixel 8 at home, serving against a wall with no table; 14 of the 18 serves read clearly. Contact: serves filmed at a club on 30 November and 1 December, run through the app’s own code. The paddle’s angle is still rough: on the first 18 serves checked, about 10° off the angle we read from the frames by eye.",
   storyTitle: "What the phone taught us",
   storyIntro: "Most of the work was finding out what a phone can really do at 240 frames a second, then changing course.",
   story: [
@@ -132,56 +222,90 @@ const en = {
       title: "An answer before the next ball",
       body: "Measuring only a box around the ball, and only the frames that matter, brought the answer to about a second.",
     },
+    {
+      v: "0.15",
+      title: "Look at the paddle, not only the ball",
+      body: "Spin is made at the contact, so the replay goes back through the frames to the hit, finds the paddle there and reads its angle. The same version dropped the cloud AI it once used for setup advice: the app makes no cloud AI calls at all.",
+    },
+    {
+      v: "0.18",
+      title: "One engine for both phones",
+      body: "The measuring engine moved from JavaScript into Kotlin, checked to give identical answers on 126 test captures, real and simulated, so the iPhone app runs the very same code.",
+    },
+    {
+      v: "0.19",
+      title: "A small model as the judge",
+      body: "At a club, the rules slid off the ball onto the paddle and put the contact frames late. A model small enough for the phone now looks at the frames and picks the hit: 105 of 109 club serves within 3 frames, up from 64.",
+    },
   ],
   surfacesTitle: "What we |built",
   surfaces: [
-    { name: "Android app", tech: "Kotlin · Camera2 · OpenGL ES · NDK", body: "Slow-motion capture, the serve tracker, the result screen and the spoken results." },
-    { name: "Measuring engine", tech: "JavaScript · WebCodecs", body: "Finds the ball in every frame of a flight and fits its rotation, offline, on the phone." },
-    { name: "Ball-marking tools", tech: "OpenSCAD · designed for 3D printing", body: "A cup, a tray and a dot stencil, designed so every ball can be marked the same way. Not printed yet." },
+    {
+      name: "Android and iPhone apps",
+      tech: "Kotlin · Camera2 · OpenGL ES · MediaPipe · Swift",
+      body: "Slow-motion capture, the serve tracker, the result screen, the voice in two languages, the replay, serve drills and each player’s progress. The iPhone app is built, not tested yet.",
+    },
+    {
+      name: "Measuring engine and models",
+      tech: "Kotlin Multiplatform · PyTorch for training",
+      body: "The spin engine, the contact judge and the paddle fit, in one core both apps share, running offline on the phone.",
+    },
+    {
+      name: "Ball-marking tools",
+      tech: "OpenSCAD · designed for 3D printing",
+      body: "A cup, a tray and a dot stencil, designed so every ball can be marked the same way. Not printed yet.",
+    },
   ],
   nextTitle: "What’s next",
   next: [
-    "Testing in more halls, at real tables, under more kinds of light.",
-    "A coach view that follows each student’s serves over time (planned).",
-    "More phones, including iPhone.",
+    "More sessions at clubs, at real tables, under more kinds of light.",
+    "A coach going over every line the app says, in both languages.",
+    "Telling an open paddle face from a closed one, not only its tilt.",
+    "Practising with the iPhone app, not only launching it.",
   ],
   note: "We build products for clients, and we build our own. Both get the same engineering: measure, look at the data, change course.",
   alts: {
-    hud: "The app’s result screen: 2,710 RPM, strong backspin off the bat, split into backspin 42, side right 9 and gyro 13 revolutions a second.",
+    hud: "The app’s result screen: serve 1, 2,710 RPM, strong backspin, with the marked ball turning beside the number and a button to watch the serve again.",
+    replay:
+      "The replay at the contact frame: the paddle’s outline drawn over it with its angle, 22° from flat, the ball’s path after the hit, and a strip of the frames around it.",
+    progress:
+      "The progress screen for one kind of serve over five practices: the average as a rising line, and each practice’s top serve as a dot above it.",
   },
 };
 
 const zh: typeof en = {
-  slug: "spin-coach",
-  path: "/work/spin-coach/",
+  slug: "paddlebro",
+  path: "/work/paddlebro/",
   meta: {
-    title: "旋轉教練：用一支手機看懂發球｜奇斯科技 QI SI",
-    description: "奇斯科技自己開發中的產品：手機架在球桌旁，用 240 fps 慢動作拍下每一顆發球，幾秒內用語音說出轉速、旋轉種類和原因。",
+    title: "PaddleBro 拍檔：用一支手機看懂發球｜奇斯科技 QI SI",
+    description:
+      "奇斯科技自己開發中的產品：手機架在球桌旁，用 240 fps 慢動作拍下每一顆發球，用語音說出轉速和旋轉種類，還能重播觸球瞬間、量出拍面角度。",
   },
   card: {
     kind: "自有產品・手機 App",
-    lede: "手機架在球桌旁看你發球，大約一秒就說出這顆球轉多快，轉不夠時還會說原因。",
+    lede: "手機架在球桌旁看你發球，大約一秒就說出這顆球轉多快，還能重播球拍碰到球的那一瞬間。",
   },
   chapter: "研發中",
-  name: "旋轉教練",
-  nameAlt: "Spin Coach",
+  name: "拍檔",
+  nameAlt: "PaddleBro",
   status: "開發中原型",
   tagline: "只要一支手機，|學會桌球發球。",
   summary:
-    "發球好不好，關鍵在旋轉，偏偏旋轉看不見：初學者分不出自己的發球有沒有下旋，更不知道為什麼沒轉。旋轉教練是我們自己的產品。手機架在球桌旁，用 240 fps 慢動作拍下每一顆發球，找到球、量出它轉多快、往哪個方向轉，在球員撿下一顆球之前就用語音說出結果。所有量測都在手機上完成。",
+    "發球好不好，關鍵在旋轉，偏偏旋轉看不見：初學者分不出自己的發球有沒有下旋，更不知道為什麼沒轉。PaddleBro 拍檔是我們自己的產品。手機架在球桌旁，用 240 fps 慢動作拍下每一顆發球，量出球轉多快、往哪個方向轉，在球員撿下一顆球之前就用語音說出結果。發完之後，還能重播觸球的瞬間，量出拍面的角度。所有量測都在手機上完成，不靠任何雲端服務。",
   facts: [
-    { k: "我們打造", v: "App、旋轉量測引擎、球的標記工具設計（3D 列印用）" },
-    { k: "狀態", v: "開發中原型，0.13 版，尚未開放下載" },
-    { k: "測試環境", v: "Android（Pixel 8）" },
-    { k: "相機", v: "1920×1080，每秒 240 格" },
+    { k: "我們打造", v: "App、旋轉量測引擎、觸球與拍面偵測、球的標記工具設計（3D 列印用）" },
+    { k: "狀態", v: "開發中原型，0.19 版，尚未開放下載" },
+    { k: "測試環境", v: "Android（Pixel 8）；iPhone 版已完成建置，尚未實測" },
+    { k: "相機", v: "1920×1080，每秒 240 格" },
+    { k: "語言", v: "中文和英文，畫面與語音都有" },
   ],
-  stageCaption: "結果畫面示意圖，依 App 實際介面重新繪製（英文介面），數值取自一顆真實發球的量測結果。",
-  hud: HUD,
+  stageCaption: "結果畫面示意圖，依 App 實際介面重新繪製（中文介面），數值取自一顆真實發球的量測結果。",
+  hud: hudZh,
   stepsTitle: "從發球到結果，|大約一秒",
   steps: [
     {
       title: "架好手機",
-      body: "手機架在球桌旁，跟球網差不多高。App 打開相機的慢動作模式，每秒 240 格，跟相機 App 錄慢動作用的是同一種；位置不對時，設定提示會說要再靠近一點。",
+      body: "手機架在球桌旁，跟球網差不多高。App 打開相機的慢動作模式，每秒 240 格，先找到球桌；位置不對時，會用語音提醒要靠近一點，或把手機往下斜一點。",
     },
     {
       title: "看見發球",
@@ -193,12 +317,33 @@ const zh: typeof en = {
     },
     {
       title: "說出結果",
-      body: "轉速、旋轉種類和強弱直接用語音說出來（目前是英文語音），球員不用走到手機前看。旋轉不夠時，還會說出原因，像是「球是推出去的，沒有摩擦到」。",
+      body: "轉速、旋轉種類和強弱直接用語音說出來，中文或英文都可以，球員不用走到手機前看：「準備好了。強烈下旋，2700 轉。」讀不到的球，也會說出原因：「沒讀到。燈光要再亮一點。」",
     },
   ],
+  contactTitle: "觸球那一瞬間的|拍面",
+  contactBody: [
+    "旋轉是在球拍碰到球的那幾毫秒裡產生的，快到肉眼看不見。讀到一球之後，點一下就能重播觸球前後的畫面，一格一格看，每格相隔 4 毫秒。",
+    "App 從球的飛行路線往回追到球拍上，再由一個小模型挑出球拍碰到球的那一格。接著在這一格找出寬約 15 公分的拍面，算出拍面離水平傾斜幾度：距離由球的真實大小推算，水平則靠手機本身的重力感測。拍面輪廓、角度、球的路徑和旋轉，都直接畫在畫面上。",
+  ],
+  contactPoints: [
+    {
+      k: "觸球的那一格",
+      v: "一個 106 KB 的小模型，用逐格標記過的發球訓練而成，看球可能所在的每個位置前後幾格，挑出觸球的瞬間。",
+    },
+    {
+      k: "拍面角度",
+      v: "觸球時，拍面離水平傾斜幾度。目前還分不出拍面是打開還是蓋住；而且只看一張畫面，往鏡頭傾和往反方向傾看起來一模一樣。",
+    },
+    {
+      k: "都在手機上完成",
+      v: "兩者都在 App 自己的程式裡、在手機上執行，不呼叫任何雲端 AI，量測也不需要把畫面傳出手機。",
+    },
+  ],
+  replay: replayZh,
+  replayCaption: "重播畫面示意圖，依 App 實際介面重新繪製，省略了球員（中文介面）；角度為示意數值。",
   splitTitle: "只看一個數字不夠",
   splitBody:
-    "同樣 2,700 RPM 的兩顆發球，表現可能完全不同。App 把旋轉依三個軸拆開：前後翻滾、讓球停住或往回跑的下旋；讓球拐彎的側旋；以及順著飛行方向、像螺旋一樣，落地前幾乎沒作用的陀螺旋。",
+    "同樣 2,700 RPM 的兩顆發球，表現可能完全不同。引擎把旋轉依三個軸拆開：前後翻滾、讓球停住或往回跑的下旋；讓球拐彎的側旋；以及順著飛行方向、像螺旋一樣，落地前幾乎沒作用的陀螺旋。App 再依這三個部分替發球命名，一共分成十種，並把球照實際的轉向畫出來，放慢 55 倍轉給你看。",
   axes: {
     label: "飛行中的球與三個旋轉軸：前後翻滾的下旋、繞垂直軸的側旋、順著飛行方向的陀螺旋。",
     back: "下旋",
@@ -206,22 +351,28 @@ const zh: typeof en = {
     gyro: "陀螺旋",
     note: "示意圖。",
   },
+  playersTitle: "每位球員的發球，都記下來",
+  playersBody:
+    "在球館，一支手機要給一整組人用。按下「開始」，App 會先問「誰在發球？」，之後讀到的每一球都記在這位球員名下、依旋轉種類分開，資料只存在這支手機裡。教練點開一位球員，每一種發球各有一條曲線，標出每次練習的平均和最高的一球；那次練習最轉和最不轉的發球，也都能重播。訪客發的球不會記錄。",
+  progress: progressZh,
+  progressCaption: "進度畫面示意圖，依 App 實際介面重新繪製，數據為示意。",
   markTitle: "球上的標記，和畫標記的工具",
   markBody:
     "一般的球看不出轉動，所以要先做標記：黑色半邊可以算出轉一整圈的旋轉，彩色圓點只要出現幾格，轉四分之一圈就算得出來。手工畫標記又慢又不一致，所以我們設計了 3D 列印的工具：把球卡在正中間的杯子、一次處理一批的托盤，以及畫圓點用的模板。",
   markAlt: "標記工具設計的渲染圖：單個杯子、十二格托盤，和畫圓點的模板。",
   markNote: "工具設計的 3D 渲染圖，尚未實際列印。",
   proofTitle: "在真實發球上量過",
-  proofIntro: "我們拿慢動作畫面，逐格人工核對量測結果。以下是測試初期的數字，也寫清楚它們的限制。",
+  proofIntro: "我們拿慢動作畫面，一格一格核對量測結果。以下是測試初期的數字，也寫清楚它們的限制。",
   proof: [
     { n: "1.1 秒", label: "從發球到說出結果的中位數（14 顆讀得清楚的發球）" },
     { n: "5%", label: "轉速與逐格人工計數相差不到 5%（4 顆真實發球）" },
-    { n: "18 / 18", label: "三次測試的 18 顆真實發球都錄到了；App 略過的片段裡沒有一顆是發球" },
-    { n: "16 秒", label: "第一版最慢的等待時間，現在的中位數已縮短到 1.1 秒" },
+    { n: "105/109", label: "在球館拍下的發球，找到的觸球時刻與逐格標記相差不到 3 格（約 12 毫秒）；用模型之前是 64 顆" },
+    { n: "18/18", label: "三次測試的 18 顆真實發球都錄到了；App 略過的片段裡沒有一顆是發球" },
   ],
-  proofNote: "2026 年 11 月用一支 Pixel 8 在家中對牆發球測得，沒有球桌。18 顆發球中 14 顆讀得清楚，讓更多發球讀得出來，是我們正在做的事。",
+  proofNote:
+    "發球到結果的時間和轉速：2026 年 11 月用一支 Pixel 8 在家中對牆發球測得，沒有球桌，18 顆中 14 顆讀得清楚。觸球時刻：11 月 30 日和 12 月 1 日在球館拍下的發球，用 App 本身的程式跑過。拍面角度還不夠準：最早核對的 18 顆發球，和我們逐格看畫面判讀的角度大約差 10°。",
   storyTitle: "手機教會我們的事",
-  storyIntro: "大部分的功夫，花在弄清楚一支手機在每秒 240 格下真正做得到什麼，再據此調整方向。",
+  storyIntro: "大部分的功夫，花在弄清楚一支手機在每秒 240 格下真正做得到什麼，再據此調整方向。",
   story: [
     {
       v: "0.1",
@@ -248,20 +399,54 @@ const zh: typeof en = {
       title: "下一顆球之前就有答案",
       body: "只量球周圍的一小塊、只用真正需要的那幾格，把結果縮短到大約一秒。",
     },
+    {
+      v: "0.15",
+      title: "不只看球，也看球拍",
+      body: "旋轉是在觸球時產生的，所以重播會倒回觸球的那一格，找出球拍、算出拍面角度。同一版也拿掉了原本用來給架設建議的雲端 AI：App 從此不再呼叫任何雲端 AI。",
+    },
+    {
+      v: "0.18",
+      title: "兩種手機，同一套引擎",
+      body: "量測引擎從 JavaScript 改寫成 Kotlin，在 126 個真實與模擬的測試片段上核對過，答案完全一致；iPhone 版跑的就是同一套程式。",
+    },
+    {
+      v: "0.19",
+      title: "請一個小模型來當裁判",
+      body: "在球館，規則常常從球滑到球拍上，找到的觸球時刻晚了好幾格。現在由一個小到能放進手機的模型看畫面、挑出觸球的那一格：球館的 109 顆發球中，105 顆相差不到 3 格，原本只有 64 顆。",
+    },
   ],
   surfacesTitle: "我們|打造的部分",
   surfaces: [
-    { name: "Android App", tech: "Kotlin · Camera2 · OpenGL ES · NDK", body: "慢動作錄影、發球追蹤、結果畫面與語音播報。" },
-    { name: "量測引擎", tech: "JavaScript · WebCodecs", body: "在飛行過程的每一格找到球、算出它怎麼轉，離線在手機上完成。" },
-    { name: "球的標記工具", tech: "OpenSCAD · 3D 列印設計", body: "杯子、托盤和圓點模板，設計來讓每一顆球都標得一致；還沒實際印出來。" },
+    {
+      name: "Android 與 iPhone App",
+      tech: "Kotlin · Camera2 · OpenGL ES · MediaPipe · Swift",
+      body: "慢動作錄影、發球追蹤、結果畫面、中英文語音、觸球重播、發球練習關卡，以及每位球員的進度。iPhone 版已完成建置，尚未實測。",
+    },
+    {
+      name: "量測引擎與模型",
+      tech: "Kotlin Multiplatform · PyTorch（訓練用）",
+      body: "旋轉引擎、觸球判斷模型和拍面偵測，放在兩個 App 共用的同一套核心裡，離線在手機上執行。",
+    },
+    {
+      name: "球的標記工具",
+      tech: "OpenSCAD · 3D 列印設計",
+      body: "杯子、托盤和圓點模板，設計來讓每一顆球都標得一致；還沒實際印出來。",
+    },
   ],
   nextTitle: "接下來",
-  next: ["到更多球館、在真正的球桌和更多種燈光下測試。", "教練模式：追蹤每位學員一段時間以來的發球表現（規劃中）。", "支援更多手機，包括 iPhone。"],
+  next: [
+    "到更多球館、在真正的球桌和更多種燈光下測試。",
+    "請教練把 App 說的每一句話，中文和英文都看過一遍。",
+    "除了拍面傾斜幾度，也要分辨拍面是打開還是蓋住。",
+    "實際用 iPhone 版練球，不只是能打開而已。",
+  ],
   note: "我們幫客戶做產品，也做自己的產品。兩者用的是同一套工程方法：量測、看數據、隨時調整方向。",
   alts: {
-    hud: "App 的結果畫面：2,710 RPM，擊球後的強烈下旋，拆成下旋 42、右側旋 9、陀螺旋 13，單位是每秒轉數。",
+    hud: "App 的結果畫面：第 1 球，2,710 RPM，強烈下旋；數字旁是照實際轉向轉動的標記球，下方有重播這一球的按鈕。",
+    replay: "觸球那一格的重播畫面：拍面輪廓畫在畫面上，標出離水平 22°，還有球被擊出後的路徑，以及前後幾格的縮圖。",
+    progress: "同一種發球五次練習的進度畫面：每次的平均連成一條往上的線，每次最高的一球是線上方的圓點。",
   },
 };
 
 export type Lab = typeof en;
-export const labs: Record<LabSlug, Record<Lang, Lab>> = { "spin-coach": { en, zh } };
+export const labs: Record<LabSlug, Record<Lang, Lab>> = { paddlebro: { en, zh } };

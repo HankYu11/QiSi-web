@@ -1,0 +1,407 @@
+---
+// PaddleBro's replay (WATCH) at the contact frame, redrawn from the app's 0.19 replay screen without the player:
+// the paddle's fitted outline and its angle, the ball's path after the hit, the brush, a strip of the frames around it.
+// The scene is SVG; the labels are HTML over it, so they keep a readable size on a phone (container query units).
+import type { Lab } from "../i18n/lab";
+interface Props {
+  r: Lab["replay"];
+  label: string;
+}
+const { r, label } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const wall = `rp-wall-${uid}`;
+const scan = `rp-scan-${uid}`;
+// the strip: the ball coming down onto the blade, then leaving it (tile coordinates, 60 x 40)
+const tiles = [
+  { n: "−3", x: 30, y: 7 },
+  { n: "−2", x: 30, y: 12 },
+  { n: "−1", x: 30, y: 17 },
+  { n: r.contact, x: 30, y: 21, at: true },
+  { n: "+1", x: 37, y: 19 },
+  { n: "+2", x: 44, y: 17 },
+  { n: "+3", x: 51, y: 16 },
+];
+const ghosts = [
+  [362, 186, 0.8],
+  [402, 179, 0.64],
+  [442, 175, 0.5],
+  [482, 174, 0.36],
+  [522, 176, 0.22],
+];
+---
+
+<div class="rp" role="img" aria-label={label}>
+  <div class="in">
+  <p class="tt" aria-hidden="true">{r.title}</p>
+  <div class="vid" aria-hidden="true">
+    <svg class="scene" viewBox="0 0 640 380" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id={wall} x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="#55626f"></stop>
+          <stop offset="0.6" stop-color="#3a4552"></stop>
+          <stop offset="1" stop-color="#232b35"></stop>
+        </linearGradient>
+        <pattern id={scan} width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="1" fill="#000" opacity=".16"></rect>
+        </pattern>
+      </defs>
+      <rect width="640" height="380" fill={`url(#${wall})`}></rect>
+      <rect x="0" y="300" width="640" height="80" fill="#1d2530" opacity=".55"></rect>
+      <!-- the toss coming down -->
+      <circle cx="316" cy="62" r="5" fill="#fff" opacity=".2"></circle>
+      <circle cx="318" cy="100" r="5" fill="#fff" opacity=".28"></circle>
+      <circle cx="320" cy="136" r="5" fill="#fff" opacity=".36"></circle>
+      <circle cx="321" cy="166" r="5" fill="#fff" opacity=".45"></circle>
+      <!-- the flight after the hit, and the ghost balls cut from the frames ahead -->
+      <path d="M322 196 Q 470 160 630 184" fill="none" stroke="#c6ff3d" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"></path>
+      {ghosts.map(([x, y, o]) => <circle cx={x} cy={y} r="11" fill="none" stroke="#c6ff3d" stroke-width="2.5" opacity={o} />)}
+      <!-- the paddle: handle, then the head nearly flat, red face up, its black side a sliver below -->
+      <path d="M366 226 L432 258 Q 440 262 436 270 L 432 276 Q 428 282 420 278 L 356 244 Z" fill="#c8955a"></path>
+      <path d="M392 240 L 424 256 M386 247 L 420 264" stroke="#9c6c3b" stroke-width="2"></path>
+      <ellipse cx="300" cy="218" rx="78" ry="21" fill="#18181c" transform="rotate(-6 300 218)"></ellipse>
+      <ellipse cx="300" cy="213" rx="78" ry="21" fill="#b3262f" stroke="#d4a76a" stroke-width="3" transform="rotate(-6 300 213)"></ellipse>
+      <!-- the blade outline the app fits, and its leader to the angle -->
+      <ellipse cx="300" cy="214" rx="92" ry="31" fill="none" stroke="#5ff2ff" stroke-width="3" stroke-dasharray="10 6" transform="rotate(-6 300 214)"></ellipse>
+      <path d="M380 236 L 428 288" stroke="#5ff2ff" stroke-width="2"></path>
+      <!-- the ball at the hit, in brackets, with its spin -->
+      <circle cx="322" cy="196" r="11" fill="#f4f6f7"></circle>
+      <path
+        d="M300 182 v-8 h8 M336 174 h8 v8 M344 210 v8 h-8 M308 218 h-8 v-8"
+        fill="none"
+        stroke="#c6ff3d"
+        stroke-width="3"
+        stroke-linecap="square"></path>
+      <path d="M338 186 A 18 18 0 0 0 306 184" fill="none" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M300 180 l 9 -3 l -1 9 z" fill="#c6ff3d"></path>
+      <path d="M298 176 L 214 134" stroke="#c6ff3d" stroke-width="2"></path>
+      <!-- the brush: the hand's path through the contact -->
+      <path d="M190 270 L 322 270" stroke="#f4f6f7" stroke-width="2.5" stroke-dasharray="7 6"></path>
+      <path d="M318 262 l 12 8 l -12 8" fill="none" stroke="#f4f6f7" stroke-width="2.5"></path>
+      <rect width="640" height="380" fill={`url(#${scan})`}></rect>
+      <!-- the frame's corner brackets -->
+      <path
+        d="M14 46 V14 H46 M594 14 H626 V46 M626 334 V366 H594 M46 366 H14 V334"
+        fill="none"
+        stroke="#c6ff3d"
+        stroke-width="4"></path>
+    </svg>
+    <span class="chip"><i></i>{r.chip}</span>
+    <span class="tag spin">{r.spin}</span>
+    <span class="tag blade">{r.blade}</span>
+    <span class="brush">{r.brush}</span>
+    <span class="fps">{r.slowmo}</span>
+    <span class="draw">{r.drawing}</span>
+  </div>
+  <div class="side" aria-hidden="true">
+    <div class="stat">
+      <span>{r.statK}</span>
+      <b><i></i>{r.statV}</b>
+    </div>
+    <div class="zoom">
+      <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
+        <rect width="200" height="120" fill="#3c4754"></rect>
+        <ellipse cx="96" cy="92" rx="150" ry="30" fill="#18181c" transform="rotate(-6 96 92)"></ellipse>
+        <ellipse cx="96" cy="84" rx="150" ry="30" fill="#b3262f" stroke="#d4a76a" stroke-width="4" transform="rotate(-6 96 84)"></ellipse>
+        <circle cx="108" cy="50" r="24" fill="#f4f6f7"></circle>
+        <path d="M92 36 A 22 22 0 0 1 118 30" fill="none" stroke="#1b1b1f" stroke-width="5" opacity=".5"></path>
+      </svg>
+      <span>{r.zoom}</span>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <span class="play"></span>
+    <span class="nav">◀</span>
+    {
+      tiles.map((t) => (
+        <span class={`fr${t.at ? " at" : ""}`}>
+          <svg viewBox="0 0 60 40">
+            <rect width="60" height="40" fill="#2f3944" />
+            <path d="M8 30 L46 27" stroke="#b3262f" stroke-width="4" stroke-linecap="round" />
+            <path d="M46 27 L56 32" stroke="#c8955a" stroke-width="3" stroke-linecap="round" />
+            <circle cx={t.x} cy={t.y} r="3.6" fill="#f4f6f7" />
+          </svg>
+          <small>{t.n}</small>
+        </span>
+      ))
+    }
+    <span class="nav">▶</span>
+  </div>
+  <p class="step" aria-hidden="true">{r.step}</p>
+  </div>
+</div>
+
+<style>
+  .rp {
+    container-type: inline-size;
+    width: 100%;
+    padding: clamp(14px, 2.2vw, 28px);
+    border-radius: clamp(18px, 3vw, 36px);
+    background-color: #0b0e14;
+    background-image:
+      linear-gradient(#ffffff07 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff07 1px, transparent 1px);
+    background-size: 22px 22px;
+    box-shadow: 0 40px 80px -30px #000c;
+    color: #f2f5f7;
+  }
+  .in {
+    --u: 1cqw;
+    --lime: #c6ff3d;
+    --cy: #5ff2ff;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", "QiSi Sans", "Noto Sans TC", monospace;
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "tt tt"
+      "vid side"
+      "strip side"
+      "step side";
+    gap: calc(1.4 * var(--u)) calc(2 * var(--u));
+  }
+  .tt {
+    grid-area: tt;
+    font-weight: 700;
+    font-size: max(calc(2.3 * var(--u)), 14px);
+    line-height: 1.2;
+  }
+  .vid {
+    grid-area: vid;
+    position: relative;
+    aspect-ratio: 640 / 380;
+    border-radius: calc(1.4 * var(--u));
+    overflow: hidden;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .vid > span {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: max(calc(1.25 * var(--u)), 10px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .chip {
+    left: 4.5%;
+    top: 7%;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.55em 0.9em;
+    border-radius: 999px;
+    background: var(--lime);
+    color: #12160a;
+  }
+  .chip i {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .tag {
+    padding: 0.5em 0.8em;
+    border-radius: 0.4em;
+    color: #0b0e14;
+  }
+  /* each label sits at the end of its leader line in the scene (640 x 380) */
+  .spin {
+    right: calc(100% - 214 / 640 * 100%);
+    top: calc(118 / 380 * 100%);
+    background: var(--lime);
+  }
+  .blade {
+    left: calc(420 / 640 * 100%);
+    top: calc(284 / 380 * 100%);
+    background: var(--cy);
+  }
+  .brush {
+    left: calc(190 / 640 * 100%);
+    top: calc(282 / 380 * 100%);
+    color: #f4f6f7;
+  }
+  .fps {
+    left: 4.5%;
+    bottom: 7%;
+    color: #d5dde3;
+    opacity: 0.85;
+  }
+  .draw {
+    right: 4.5%;
+    bottom: 6%;
+    padding: 0.5em 0.9em;
+    border-radius: 999px;
+    border: 1px solid #ffffff40;
+    background: #0b0e14b3;
+    color: #d5dde3;
+  }
+  .side {
+    grid-area: side;
+    display: grid;
+    align-content: start;
+    gap: calc(1.4 * var(--u));
+  }
+  .stat {
+    display: grid;
+    gap: calc(1 * var(--u));
+    padding: calc(1.8 * var(--u));
+    border-radius: calc(1.4 * var(--u));
+    border: 1px solid #262c37;
+    background: #141922;
+  }
+  .stat span {
+    font-size: max(calc(1.5 * var(--u)), 12px);
+    color: #aab3bd;
+  }
+  .stat b {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--mono);
+    font-size: max(calc(2.1 * var(--u)), 14px);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .stat b i {
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    background: var(--lime);
+  }
+  .zoom {
+    position: relative;
+    border: 2px solid var(--lime);
+    border-radius: calc(1.2 * var(--u));
+    overflow: hidden;
+  }
+  .zoom svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 200 / 120;
+    filter: blur(0.4px);
+  }
+  .zoom span {
+    display: block;
+    padding: 0.6em;
+    border-top: 2px solid var(--lime);
+    background: #0b0e14;
+    font-family: var(--mono);
+    font-size: max(calc(1.1 * var(--u)), 10px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: var(--lime);
+  }
+  .strip {
+    grid-area: strip;
+    display: flex;
+    align-items: stretch;
+    gap: calc(0.6 * var(--u));
+  }
+  .play,
+  .nav {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: calc(0.8 * var(--u));
+  }
+  .play {
+    width: calc(5.4 * var(--u));
+    background: var(--lime);
+  }
+  .play::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-block: calc(0.9 * var(--u)) solid transparent;
+    border-left: calc(1.4 * var(--u)) solid #12160a;
+    margin-left: calc(0.3 * var(--u));
+  }
+  .nav {
+    width: calc(3.4 * var(--u));
+    border: 1px solid #262c37;
+    background: #141922;
+    color: #d5dde3;
+    font-size: max(calc(1.1 * var(--u)), 9px);
+  }
+  .fr {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    border-radius: calc(0.6 * var(--u));
+    overflow: hidden;
+    border: 1px solid #262c37;
+  }
+  .fr svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 60 / 40;
+  }
+  .fr small {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.25em 0;
+    background: #0b0e14a6;
+    font-family: var(--mono);
+    font-size: max(calc(0.95 * var(--u)), 8px);
+    font-weight: 700;
+    text-align: center;
+    color: #d5dde3;
+    white-space: nowrap;
+  }
+  .fr.at {
+    flex: 1.7;
+    border: 2px solid var(--lime);
+  }
+  .fr.at small {
+    background: var(--lime);
+    color: #12160a;
+  }
+  .step {
+    grid-area: step;
+    font-family: var(--mono);
+    font-size: max(calc(1.05 * var(--u)), 9px);
+    letter-spacing: 0.14em;
+    color: #8c96a1;
+  }
+  /* narrow: one column, the angle under the picture, no zoom */
+  @container (max-width: 560px) {
+    .in {
+      --u: 1.7cqw;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "tt"
+        "vid"
+        "side"
+        "strip"
+        "step";
+    }
+    /* the drawing toggle would sit on the angle's label at a phone's size */
+    .zoom,
+    .draw {
+      display: none;
+    }
+    /* centred on its leader's end, so the longer label stays inside the frame */
+    .blade {
+      transform: translateX(-50%);
+    }
+    /* and the brush's label moves to the start of its arrow, out of the angle's way */
+    .brush {
+      left: auto;
+      right: calc(100% - 182 / 640 * 100%);
+      top: calc(270 / 380 * 100%);
+      transform: translateY(-50%);
+    }
+    .stat {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>
