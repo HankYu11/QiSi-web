@@ -9,6 +9,7 @@ const PAGES = [
   { zh: "/work/freshtogo/", en: "/en/work/freshtogo/" },
   { zh: "/work/court-booking/", en: "/en/work/court-booking/" },
   { zh: "/work/scrap-cars/", en: "/en/work/scrap-cars/" },
+  { zh: "/work/laundry-counter/", en: "/en/work/laundry-counter/" },
 ];
 
 export const GET: APIRoute = ({ site }) => {

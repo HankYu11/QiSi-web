@@ -1,45 +1,18 @@
-// Copy for the case studies that share the CaseStudy template (court booking, scrap-car operations).
-// Every claim traces to the project repositories (court @ 27ac39e and scrap @ 1ceafb2, counted October 2026;
-// WAWA HOUSE @ 599b2ef, counted November 2026): docs/PRODUCT.md, PROGRESS.md, routes/, app/, tests/.
-// WAWA HOUSE is named with the client's agreement. Its screens were captured from the app running locally with sample
-// products and orders; product photos are drawn placeholders. Card and AI-dialog wording comes from
-// docs/assets/line-flex and AiCopyDialog.vue.
-// Court and scrap clients stay anonymous: no venue, company, person or LINE account names. Screens were captured from the real
-// apps running locally with sample data; the venue name in the court screens is replaced with sample text.
-// LINE illustrations reuse the apps' own wording (AdminNotificationService, LineRichMenuRole). The scrap-car LINE screen
-// (assets/scrap/line-chat.jpg) is a real phone screenshot with the plate, contact name and phone number blurred.
+// Copy for the case studies that share the CaseStudy template (WAWA HOUSE, court booking, scrap cars, laundry counter).
+// The pages follow imdong.dev, the projects' own portfolio (court/, scrapcar/, wawahouse/, wash/, read December 2026):
+// headline, summary, before / now, the screens and their captions, “what you get” (here, “what we built”) and the
+// after-launch numbers are its wording, in our voice (“we”, not “I”). Its screenshots and demo videos are used as they are.
+// Not from imdong.dev: the release dates (checked against each repository's first production deploy), the “shaped by
+// the people using it” examples (from the repositories' history; laundry from cleaning_order_system docs/MVP_PLAN.md §11
+// and PROGRESS.md), and the `card` copy, which is unchanged because the home page and the work index show it.
+// The laundry page shows the court system's numbers, as imdong.dev does, because the laundry counter has no store live yet.
+// WAWA HOUSE is named with the client's agreement; the other clients stay anonymous.
 
 import type { Lang } from "./copy";
 
-export type CaseSlug = "wawa-house" | "court-booking" | "scrap-cars";
+export type CaseSlug = "wawa-house" | "court-booking" | "scrap-cars" | "laundry-counter";
 
 type Pair = { k: string; v: string };
-export type CourtVisual = {
-  kind: "court";
-  sampleNote: string;
-  illustration: string;
-  flex: { title: string; rows: [string, string][]; confirm: string; reject: string; supplement: string };
-  season: { weeks: string; holiday: string; moved: string; renewal: string };
-  tiers: { when: string; pct: number }[];
-  tiersTitle: string;
-};
-export type ScrapVisual = {
-  kind: "scrap";
-  sampleNote: string;
-  illustration: string;
-  roles: { title: string; list: string[] };
-  stages: string[];
-  elig: { title: string; states: string[]; plate: string };
-  formula: { profit: string; resale: string; purchase: string; plate: string; driver: string };
-};
-export type ShopVisual = {
-  kind: "shop";
-  sampleNote: string;
-  illustration: string;
-  serp: { site: string; url: string; title: string; desc: string; rich: string[] };
-  order: { title: string; steps: string[]; rows: [string, string][]; button: string };
-  ai: { head: string; draft: string; ask: string; revised: string; apply: string; note: string };
-};
 export interface Case {
   slug: CaseSlug;
   path: string;
@@ -55,45 +28,33 @@ export interface Case {
   summary: string;
   facts: Pair[];
   stageCaption: string;
-  /** the demo video at the top of “how it works”: a label with its length, a heading, a note under it, and the player’s accessible name */
-  demo: { kicker: string; title: string; caption: string; label: string };
+  /** the demo video at the top of “how it works”: a label with its length, a heading, an optional note under it, and the player’s accessible name */
+  demo: { kicker: string; title: string; caption?: string; label: string };
   beforeTitle: string;
   beforeLabel: string;
   afterLabel: string;
   before: { was: string; now: string }[];
   featuresTitle: string;
-  features: { id: string; title: string; body: string }[];
+  /** one screen each; `id` picks its screenshot in CaseStudy.astro, `alt` describes it */
+  features: { id: string; title: string; body: string; alt: string }[];
+  /** under every screenshot: where it was taken and whether the data is real */
+  shotNote: string;
   listenTitle: string;
   listenIntro: string;
   heardLabel: string;
   changedLabel: string;
   listen: { heard: string; changed: string }[];
   surfacesTitle: string;
-  surfaces: { name: string; tech: string; body: string }[];
+  /** `tag` says who uses it */
+  surfaces: { tag: string; name: string; body: string }[];
   proofTitle: string;
   proofIntro: string;
-  proof: { n: string; label: string }[];
-  proofNote: string;
+  /** `n` may end in “+”; `sub` is a second, quieter line under the label */
+  proof: { n: string; label: string; sub?: string }[];
   note: string;
-  visual: CourtVisual | ScrapVisual | ShopVisual;
-  alts: Record<string, string>;
 }
 
-// LINE wording shown in the illustrations is the apps' own (Chinese UI), so it is shared by both languages.
-const COURT_FLEX: CourtVisual["flex"] = {
-  title: "新場地申請",
-  rows: [
-    ["球場", "B 場"],
-    ["日期", "2026-10-17"],
-    ["時段", "20:00–22:00"],
-    ["聯絡人", "林先生"],
-    ["金額", "$1000"],
-    ["匯款後五碼", "10411"],
-  ],
-  confirm: "確認核對",
-  reject: "拒絕",
-  supplement: "補件通知",
-};
+// ---------------------------------------------------------------- court booking
 
 const courtEn: Case = {
   slug: "court-booking",
@@ -101,7 +62,7 @@ const courtEn: Case = {
   meta: {
     title: "Badminton court booking case study — QI SI",
     description:
-      "How QI SI built a booking system for an indoor badminton venue in New Taipei: a public booking site, a LINE Official Account with mini-pages, and an admin for the operator.",
+      "How QI SI built a booking system for an indoor badminton court at a primary school: a public booking site, a LINE Official Account and an admin. Players check free courts and book on their own.",
   },
   card: {
     kind: "Booking system · Web + LINE",
@@ -110,74 +71,80 @@ const courtEn: Case = {
   chapter: "Case study",
   name: "Court booking",
   nameAlt: "羽球場預約系統",
-  tagline: "Players check the courts themselves. The operator just confirms.",
+  tagline: "A front desk that |never clocks off",
   status: "Live since August 2026",
   summary:
-    "A booking system for an indoor badminton venue with three courts in New Taipei. Players see which slots are free on the web or in LINE without creating an account, request the ones they want and pay by bank transfer. The operator checks the transfer and confirms with one tap in LINE. We built the public site, the LINE integration and the admin, and kept shipping changes after launch.",
+    "Players check free courts online and book on their own, without waiting for you to reply. They can book on the web or in LINE, and an indoor badminton court at a primary school uses it every day. Nothing to build from scratch: set it up and go live.",
   facts: [
-    { k: "We built", v: "Public booking site, LINE Official Account and mini-pages, admin, backend" },
-    { k: "Used by", v: "Players, no account needed, and the venue operator" },
+    { k: "We built", v: "Public booking site, LINE Official Account, admin" },
+    { k: "Used by", v: "Players, and the venue’s owner and front-desk staff" },
     { k: "Release", v: "Live since August 2026, still shipping" },
-    { k: "Venue", v: "Three indoor badminton courts, New Taipei" },
+    { k: "Venue", v: "An indoor badminton court at a primary school" },
   ],
-  stageCaption:
-    "Real screens from the system (Chinese UI): the operator’s schedule and the public booking grid on a phone. Names and bookings are sample data; the venue name is replaced.",
+  stageCaption: "Screens from the demo site (Chinese UI): the court grid on the public site, and a player’s LINE. Sample data.",
   demo: {
-    kicker: "Demo · 40 seconds",
-    title: "How players book, and how the operator confirms",
-    caption:
-      "An animated walkthrough (Chinese UI): a booking made in the middle of the night, a slot that can’t be booked twice, a transfer confirmed in LINE, a refund worked out by the venue’s rules, and a regular asked to renew. Names and bookings are sample data.",
+    kicker: "40 seconds",
+    title: "How players book, and how the owner confirms",
+    caption: "An animated walkthrough (Chinese UI). Names and bookings are sample data.",
     label: "Court booking system demo video",
   },
-  beforeTitle: "What changed for the |venue",
+  beforeTitle: "What changed |once it was in use",
   beforeLabel: "Before",
   afterLabel: "Now",
   before: [
     {
-      was: "“Is court B free on Saturday night?” came in by phone and LINE all day, and the operator searched old records to answer each one.",
-      now: "A live grid of courts A, B and C, on the web and in LINE, open to anyone without signing in.",
+      was: "“Is court B free on Saturday night?” Phone calls and LINE messages, all day.",
+      now: "Players check for themselves and book when a court is free.",
     },
     {
-      was: "Every booking was typed up again by hand.",
-      now: "The player’s own request, with name, phone and the last five digits of the transfer, becomes the record. The operator checks the bank and confirms.",
+      was: "Every booking was copied into a notebook or Excel.",
+      now: "What players fill in becomes the record. Check the transfer and tap confirm.",
     },
     {
-      was: "Seasonal regulars were marked in week by week.",
-      now: "A plan books the whole season in one go, skips clashes and reports them.",
+      was: "A request that came in while you were out had to wait until you got home to a computer.",
+      now: "Tap the LINE menu to sign in automatically, and confirm on your phone.",
     },
     {
-      was: "Slots could sit reserved by people who never paid.",
-      now: "Unpaid holds release themselves after 24 hours.",
+      was: "Long-term rentals running out had to be remembered, then each player asked whether they’d renew.",
+      now: "Before a rental ends, LINE asks the player automatically.",
+    },
+    {
+      was: "Changing or cancelling meant a phone call, and refunds were worked out by hand.",
+      now: "Players reschedule or cancel themselves, and refunds follow the rules automatically.",
+    },
+    {
+      was: "Knowing this month’s takings meant adding up every booking by hand.",
+      now: "Reports add themselves up, and on the 1st of each month LINE sends last month’s summary.",
     },
   ],
   featuresTitle: "How it |works",
   features: [
     {
-      id: "grid",
-      title: "Pick slots across days and courts",
-      body: "A court-by-time grid shows what’s free. Players tick several slots across dates and courts and send one request; all three courts together count as a whole-venue booking at a fixed price. The public grid only ever says “booked”, never who.",
-    },
-    {
-      id: "line",
-      title: "Confirm from LINE",
-      body: "Each request reaches the operator in LINE as a card with the court, time, contact and the last five digits of the transfer. Confirm, reject or ask for missing details without opening the admin. Players hear back in LINE when the request arrives and again when it’s confirmed.",
-    },
-    {
-      id: "season",
-      title: "Seasonal plans that renew themselves",
-      body: "The operator sets up plans by court, weekday and time. Applying one books the whole series and moves sessions that land on a public holiday to the end. Before a season ends, the same slots are held for the regular and they’re asked in LINE whether to renew; with no reply in 14 days, the hold is released.",
-    },
-    {
-      id: "self",
-      title: "Change or cancel without a phone call",
-      body: "Players reschedule or cancel their own bookings under the venue’s policy, and see the refund before they confirm. The operator gets a LINE card to mark the transfer back as done.",
+      id: "web",
+      title: "Public site",
+      body: "Court status, whole-venue bookings and prices on one page. Book without signing in.",
+      alt: "Public site: the court status grid with a whole-venue column, and the selected slots, opening hours and prices on the right.",
     },
     {
       id: "admin",
-      title: "One place to run the venue",
-      body: "Pending requests, a schedule that shows who booked and what’s still on hold, history, seasonal plans and admin accounts. A single switch pauses public requests, which made moving bookings over from the old calendar safe.",
+      title: "Venue admin",
+      body: "What needs doing and today’s courts, right when you open it.",
+      alt: "Venue admin home: pending requests, today’s courts, and a lookup by the last five digits of a transfer.",
+    },
+    {
+      id: "player",
+      title: "A player’s LINE",
+      body: "A notification the moment a request is sent.",
+      alt: "A player’s LINE: a request-sent notification and the six-button rich menu.",
+    },
+    {
+      id: "staff",
+      title: "Venue staff’s LINE",
+      body: "Check the transfer, then confirm right in LINE.",
+      alt: "Venue staff’s LINE: a new booking request card and the four-button admin menu.",
     },
   ],
+  shotNote: "From the demo site. Sample data.",
   listenTitle: "Shaped by the people |using it",
   listenIntro: "After launch we kept shipping in small steps. Almost every change started with something the operator or a player ran into.",
   heardLabel: "What came up",
@@ -202,55 +169,21 @@ const courtEn: Case = {
   ],
   surfacesTitle: "What we |built",
   surfaces: [
-    {
-      name: "Public booking site",
-      tech: "Vue 3 · TypeScript · Vite",
-      body: "Availability grid, multi-slot requests, prepaid hours, seasonal plans, FAQ and directions. Works without an account.",
-    },
-    {
-      name: "LINE Official Account",
-      tech: "Messaging API · LINE Login · LIFF",
-      body: "A rich menu, chat commands to check a date, your balance or your bookings, five mini-pages inside LINE, and a message at every step.",
-    },
-    {
-      name: "Admin",
-      tech: "Vue 3 · Bootstrap 5",
-      body: "Requests, schedule, history, plans and admin accounts, laid out for one person running a venue.",
-    },
-    {
-      name: "Backend",
-      tech: "Laravel 13 · PHP · MySQL",
-      body: "Prices worked out on the server, holds that expire on schedule, and database locks so two people can never book the same slot.",
-    },
+    { tag: "For players", name: "Public booking site", body: "Check free courts without signing up. Pick several slots, or the whole venue, at once." },
+    { tag: "For players", name: "LINE Official Account", body: "Check courts and bookings from the rich menu, with automatic updates on every request." },
+    { tag: "For the venue", name: "Admin", body: "To-dos, courts, long-term rentals and customers, all looked after in one admin." },
+    { tag: "For the venue", name: "Run it as a team", body: "Separate permissions for the owner and front desk, and a record of who did what." },
+    { tag: "For the venue", name: "Payments and reports", body: "Every transfer and refund on record, and monthly revenue at a glance." },
+    { tag: "Adjustable", name: "Set up for your venue", body: "Courts, time slots, prices and brand colours, all changed in the admin." },
   ],
-  proofTitle: "Small venue, |solid engineering",
-  proofIntro: "A booking system is only as good as the rules underneath it: no double bookings, the right price, holds that let go on time.",
+  proofTitle: "Launch isn’t |the end",
+  proofIntro: "Many needs only show up once a system is in use. We stay with the venue and keep adjusting until it fits.",
   proof: [
-    { n: "788", label: "automated tests in the backend" },
-    { n: "96", label: "API endpoints behind the site, the LINE pages and the admin" },
-    { n: "5", label: "mini-pages inside LINE: book, buy hours, my bookings, link account, applications" },
-    { n: "4", label: "scheduled jobs, including releasing unpaid holds every five minutes and renewal reminders" },
+    { n: "1,100+", label: "updates", sub: "shaped by the venue’s feedback" },
+    { n: "60+", label: "updates a week on average", sub: "and still going since launch" },
+    { n: "1,200+", label: "automated tests", sub: "so changes don’t break what works" },
   ],
-  proofNote: "Counted in the project repository in October 2026.",
   note: "Laravel, Vue and LINE were the right tools for a venue whose players already live in LINE. The next product gets its own answer.",
-  visual: {
-    kind: "court",
-    sampleNote: "Real interface, sample data.",
-    illustration: "Illustration using the system’s own wording (Chinese UI).",
-    flex: COURT_FLEX,
-    season: { weeks: "Weekly sessions", holiday: "Holiday", moved: "Moved to the end", renewal: "Held for renewal" },
-    tiers: [
-      { when: "3 days before", pct: 100 },
-      { when: "2 days before", pct: 50 },
-      { when: "1 day before or on the day", pct: 0 },
-    ],
-    tiersTitle: "Refund if cancelled",
-  },
-  alts: {
-    browser: "The operator’s schedule: courts A, B and C by hour, showing booked slots with the booker’s name and requests on hold.",
-    phone: "The public booking grid on a phone: courts A, B and C by hour, marked available or booked, with two slots selected.",
-    admin: "The operator’s list of requests on hold, each with confirm and cancel buttons.",
-  },
 };
 
 const courtZh: Case = {
@@ -258,7 +191,7 @@ const courtZh: Case = {
   path: "/work/court-booking/",
   meta: {
     title: "羽球場預約系統案例｜奇斯科技 QI SI",
-    description: "奇斯科技為新北一間室內羽球場打造的預約系統：公開查詢網站、LINE 官方帳號與 LIFF 頁面，以及給業主用的管理後台。",
+    description: "奇斯科技為國小室內羽球場打造的預約系統：公開預約網站、LINE 官方帳號與管理後台。球友上網查空場、自己預約，不用等場館回訊息。",
   },
   card: {
     kind: "預約系統・網站＋LINE",
@@ -267,72 +200,61 @@ const courtZh: Case = {
   chapter: "案例",
   name: "羽球場預約系統",
   nameAlt: "Court booking",
-  tagline: "球友自己查空場，|業主只要按確認。",
+  tagline: "多一個|不下班的櫃台",
   status: "2026 年 8 月上線",
-  summary:
-    "這是為新北一間室內羽球場打造的預約系統，場館有 A、B、C 三面場地。球友不用註冊，在網站或 LINE 就能看到哪些時段還空著，選好後送出申請、匯款；業主核對匯款後，在 LINE 裡按一下就完成確認。公開網站、LINE 串接和管理後台都由我們打造，上線之後也持續更新。",
+  summary: "球友上網查空場、自己預約，不用等你回訊息。網站和 LINE 都能預約，國小室內羽球場天天在用；不用從頭開發，設定好就上線。",
   facts: [
-    { k: "我們打造", v: "公開查詢網站、LINE 官方帳號與 LIFF 頁面、管理後台、後端" },
-    { k: "使用者", v: "球友（免註冊）與場館業主" },
+    { k: "我們打造", v: "公開預約網站、LINE\u00a0官方帳號、管理後台" },
+    { k: "使用者", v: "球友，以及場館的業主與櫃台人員" },
     { k: "版本", v: "2026 年 8 月上線，持續更新中" },
-    { k: "場館", v: "新北市，三面室內羽球場" },
+    { k: "場館", v: "國小室內羽球場" },
   ],
-  stageCaption: "畫面取自系統實際介面：業主端的場地管理，以及手機上的公開查詢頁。姓名與預約為示意資料，場館名稱已替換。",
+  stageCaption: "畫面截自示範站：客人網站的場地狀況表，以及客人的 LINE。資料為示意。",
   demo: {
-    kicker: "示範影片・40 秒",
-    title: "球友怎麼預約，業主怎麼確認",
-    caption: "操作示意動畫：半夜也能自己預約、同一格不會被訂兩次、在 LINE 上確認匯款、退費照規則算好、長租快到期自動問續租。姓名與預約為示意資料。",
+    kicker: "40 秒看懂",
+    title: "客人怎麼預約，老闆怎麼確認",
+    caption: "操作示意動畫，姓名與預約為示意資料。",
     label: "球場預約系統操作示範影片",
   },
-  beforeTitle: "場館的日常，|變了什麼",
+  beforeTitle: "用了之後|差在哪",
   beforeLabel: "以前",
   afterLabel: "現在",
   before: [
-    {
-      was: "「週六晚上 B 場還有空嗎？」一整天電話、LINE 問個不停，業主每次都得翻舊紀錄才能回答。",
-      now: "A、B、C 三面場地的即時空檔，網站和 LINE 都查得到，任何人免登入就能看。",
-    },
-    {
-      was: "每一筆預約都要再手動抄一次。",
-      now: "球友自己填的姓名、電話和匯款末五碼直接成為紀錄，業主核對帳戶後按確認就好。",
-    },
-    {
-      was: "季租的熟客，要一週一週手動登記。",
-      now: "套用方案就能一次排好整季，撞期的時段會自動略過並列出來。",
-    },
-    {
-      was: "時段被人佔著，卻遲遲沒有匯款。",
-      now: "沒付款的保留，24 小時後自動釋出。",
-    },
+    { was: "「週六晚上 B 場有空嗎？」電話、LINE 一直問。", now: "球友自己查，有空直接預約。" },
+    { was: "每筆預約都要抄進本子或 Excel。", now: "客人填的資料直接變紀錄，核對匯款按確認就好。" },
+    { was: "人在外面收到申請，要回家開電腦才能處理。", now: "點 LINE 選單自動登入，手機直接確認。" },
+    { was: "長租快到期要自己記，再一個一個問要不要續。", now: "到期前自動用 LINE 問客人。" },
+    { was: "改期、取消只能打電話喬，退多少錢還要自己算。", now: "客人自己改期、取消，退款照規則自動算好。" },
+    { was: "這個月賺多少，要自己一筆一筆加。", now: "報表直接算好，每月 1 號 LINE 傳上月摘要。" },
   ],
   featuresTitle: "系統怎麼|運作",
   features: [
     {
-      id: "grid",
-      title: "跨日期、跨場地一次選",
-      body: "場地 × 時段的表格，一眼看出哪裡還空著。球友可以跨日期、跨場地複選，一次送出；三面場同時段一起租就是包場，固定價格。公開頁面只會顯示「已預約」，不會顯示是誰訂的。",
-    },
-    {
-      id: "line",
-      title: "在 LINE 裡直接確認",
-      body: "每一筆申請都會以卡片傳到業主的 LINE，球場、時段、聯絡人和匯款末五碼一次看清楚。確認、拒絕或請對方補件，都不用打開後台。球友這邊，申請送出和確認完成時也都會收到 LINE 通知。",
-    },
-    {
-      id: "season",
-      title: "季租方案，自動續約保留",
-      body: "業主依場地、星期和時段設定方案，套用後整季一次排好，遇到國定假日的場次會順延到最後。季末前，系統會先把同樣的時段保留給熟客，並在 LINE 詢問要不要續租；14 天沒回覆就自動釋出。",
-    },
-    {
-      id: "self",
-      title: "改期、取消，不用再打電話",
-      body: "球友可以依場館規範自己改期或取消，確認前就看得到能退多少。業主會收到一張 LINE 卡片，退款轉帳完成後按一下回報。",
+      id: "web",
+      title: "客人網站",
+      body: "場地狀況、包場、收費一頁看完，免登入直接預約。",
+      alt: "客人網站：場地狀況表含包場欄，右側已選時段與開放時間收費。",
     },
     {
       id: "admin",
-      title: "經營場館，一個後台就夠",
-      body: "保留中的申請、看得到預約人和保留狀態的場地管理、歷史紀錄、季租方案與管理員名單都在這裡。一個開關就能暫停公開申請，從舊行事曆搬資料過來時也不怕撞單。",
+      title: "場館後台",
+      body: "待處理和今天的場地，一進來就看到。",
+      alt: "場館後台首頁：待處理清單、今天的場地、匯款末五碼查詢。",
+    },
+    {
+      id: "player",
+      title: "客人的 LINE",
+      body: "送出就收到通知。",
+      alt: "客人的 LINE：已送出申請通知與六格圖文選單。",
+    },
+    {
+      id: "staff",
+      title: "場館人員的 LINE",
+      body: "核對匯款後，在 LINE 上直接確認。",
+      alt: "場館人員的 LINE：新場地申請卡片與四格管理選單。",
     },
   ],
+  shotNote: "截自示範站，資料為示意。",
   listenTitle: "跟著使用的人，|一起長出來",
   listenIntro: "上線之後，我們一小步一小步地持續更新。幾乎每一次修改，都來自業主或球友實際遇到的狀況。",
   heardLabel: "遇到的狀況",
@@ -357,56 +279,24 @@ const courtZh: Case = {
   ],
   surfacesTitle: "我們|打造的部分",
   surfaces: [
-    {
-      name: "公開查詢網站",
-      tech: "Vue 3 · TypeScript · Vite",
-      body: "場地空檔、多時段申請、儲值時數、季租方案、常見問題與交通資訊，全部免註冊就能用。",
-    },
-    {
-      name: "LINE 官方帳號",
-      tech: "Messaging API · LINE Login · LIFF",
-      body: "圖文選單、查日期、查餘額、查預約的聊天指令、五個 LINE 內的頁面，每一步都有訊息通知。",
-    },
-    {
-      name: "管理後台",
-      tech: "Vue 3 · Bootstrap 5",
-      body: "申請、場地、歷史紀錄、方案與管理員名單，為一個人就能顧好整間場館而設計。",
-    },
-    {
-      name: "後端服務",
-      tech: "Laravel 13 · PHP · MySQL",
-      body: "價格一律由伺服器計算、保留時間到了自動釋出，並用資料庫鎖確保同一個時段不可能被訂兩次。",
-    },
+    { tag: "客人用", name: "公開預約網站", body: "免註冊查空場，多個時段、包場一次選。" },
+    { tag: "客人用", name: "LINE 官方帳號", body: "圖文選單查空場、看預約，申請進度自動通知。" },
+    { tag: "場館用", name: "管理後台", body: "待辦、場地、長租、客戶，一個後台全部顧好。" },
+    { tag: "場館用", name: "多人一起管", body: "業主、櫃台分開權限，誰按了什麼都查得到。" },
+    { tag: "場館用", name: "收款與報表", body: "匯款、退款都有紀錄，每月營收直接看。" },
+    { tag: "都能改", name: "照你的場館設定", body: "球場、時段、價格、品牌色，後台自己改。" },
   ],
-  proofTitle: "場館不大，|工程一樣扎實",
-  proofIntro: "預約系統好不好，取決於底下的規則：不會撞單、價格正確、保留到期就放手。",
+  proofTitle: "上線|不是結案",
+  proofIntro: "很多需求是用了才知道，我們會陪著場館一起把系統改到順手。",
   proof: [
-    { n: "788", label: "個後端自動化測試" },
-    { n: "96", label: "個 API 端點，撐起網站、LINE 頁面與後台" },
-    { n: "5", label: "個 LINE 內頁面：預約、購買時數、我的預約、綁定帳號、申請" },
-    { n: "4", label: "個排程工作，包括每五分鐘釋出未付款的保留，以及續約提醒" },
+    { n: "1,100+", label: "次更新", sub: "跟著場館回饋一路改" },
+    { n: "60+", label: "平均每週更新次數", sub: "上線後一直沒停" },
+    { n: "1,200+", label: "項自動化測試", sub: "改得再多也不怕弄壞" },
   ],
-  proofNote: "數字為 2026 年 10 月於專案程式庫中實際統計。",
   note: "對一間球友都在用 LINE 的場館來說，Laravel、Vue 加上 LINE 是最適合的組合。下一個產品，會有屬於它的答案。",
-  visual: {
-    kind: "court",
-    sampleNote: "實際介面，資料為示意。",
-    illustration: "示意圖，文字取自系統實際用語。",
-    flex: COURT_FLEX,
-    season: { weeks: "每週固定場次", holiday: "國定假日", moved: "順延到最後", renewal: "續約保留" },
-    tiers: [
-      { when: "3 天前取消", pct: 100 },
-      { when: "2 天前取消", pct: 50 },
-      { when: "前 1 天或當天", pct: 0 },
-    ],
-    tiersTitle: "取消可退費用",
-  },
-  alts: {
-    browser: "業主端的場地管理：A、B、C 三面場地依時段排列，顯示已預約的預約人與保留中的申請。",
-    phone: "手機上的公開查詢頁：A、B、C 三面場地依時段標示可預約或已預約，其中兩個時段已選取。",
-    admin: "業主端保留中的申請清單，每一筆都有確認與撤銷按鈕。",
-  },
 };
+
+// ---------------------------------------------------------------- scrap cars
 
 const scrapEn: Case = {
   slug: "scrap-cars",
@@ -414,7 +304,7 @@ const scrapEn: Case = {
   meta: {
     title: "Scrap-car operations case study — QI SI",
     description:
-      "How QI SI built the operations system for a scrap-car buying and towing business in Taipei: a LINE Official Account for everyone in the field, and a web back office for the owner and office.",
+      "How QI SI built the purchase and towing system for a scrap-car business in Taipei: towing, registry paperwork and accounts that no longer live in the owner’s head.",
   },
   card: {
     kind: "Operations system · LINE + web",
@@ -423,74 +313,77 @@ const scrapEn: Case = {
   chapter: "Case study",
   name: "Scrap-car operations",
   nameAlt: "報廢車收購管理系統",
-  tagline: "Every car, from the tow truck to the motor vehicles office, in one place.",
+  tagline: "Towing, paperwork, accounts: |no longer kept in the owner’s head",
   status: "In production since July 2026",
   summary:
-    "An operations system for a small business in Taipei and New Taipei that buys end-of-life cars from dealerships and repair shops, tows them, handles the deregistration paperwork and sells them on. The owner also drives the tow truck, and an office assistant handles the motor vehicles office. Salespeople, drivers and the document courier do everything in LINE; the owner and the office use a web back office. We built both, and the backend behind them.",
+    "The owner, who also drives the tow truck, and the office staff, who handle the vehicle registry, ran a process held together by memory and LINE chats. Now it lives in one system. Same-day jobs and bookings share one schedule, and a last-minute job can be dragged into place. From pickup to tax refund and the recycling bonus, five stages sync in the cloud so nothing slips. Vehicle age and ownership are checked automatically, so subsidy eligibility is known the moment a car is collected.",
   facts: [
-    { k: "We built", v: "LINE Official Account with menus and forms for each role, web back office, backend" },
-    { k: "Used by", v: "Owner, office assistant, partner salespeople, drivers, document courier" },
+    { k: "We built", v: "LINE Official Account, owner’s back office, online quote site, backend" },
+    { k: "Used by", v: "The owner (who also drives), the office, drivers and partner salespeople" },
     { k: "Release", v: "In production since July 2026, still shipping" },
     { k: "Area", v: "Taipei and New Taipei" },
   ],
   stageCaption:
-    "Real screens (Chinese UI): the back office with sample data, and a tow notice in LINE from the live system, with personal details blurred.",
+    "Screens from the live system (Chinese UI): paperwork tracking in the owner’s back office, and a tow card in the driver’s LINE. Names, phone numbers and addresses are sample data or hidden.",
   demo: {
-    kicker: "Demo · 29 seconds",
+    kicker: "29 seconds",
     title: "Four rules the system now runs by itself",
-    caption:
-      "An animated explainer (Chinese UI): subsidy eligibility checked at intake, admin and partners no longer going through the owner, same-day and booked tows on one schedule, and a LINE reminder of the day’s tows every morning. Vehicles and garages are sample data.",
+    caption: "An animated explainer (Chinese UI). Cars and partners are sample data.",
     label: "Scrap-car purchase and towing system explainer video",
   },
-  beforeTitle: "What changed for the |business",
+  beforeTitle: "What changed |once it was in use",
   beforeLabel: "Before",
   afterLabel: "Now",
   before: [
     {
-      was: "Same-day tows and bookings made two months ahead lived in the owner’s head and in LINE chats.",
-      now: "One schedule. Bookings move onto the day’s list by themselves, with LINE reminders at 8 am and 9 pm.",
+      was: "When the office found a missing document, or a salesperson needed an old file, both had to ask the owner first, while the owner was busy driving the tow truck.",
+      now: "The office ticks what’s missing and the system tells the salesperson. Salespeople find their own cars and download ID and transfer documents themselves.",
     },
     {
-      was: "Each evening the owner tried to remember which cars had been collected that day, dug the photos out of LINE and forwarded them. Progress was tracked on paper.",
-      now: "Salespeople and drivers send details and photos to the company’s LINE account, and they’re filed under the right car automatically.",
+      was: "Same-day jobs and bookings two months out were all held together by the owner’s memory and LINE chats.",
+      now: "Same-day jobs and bookings share one schedule. A reminder goes out before a booking is due, and a last-minute job can be dragged into place.",
     },
     {
-      was: "Whether a car qualified for the government trade-in subsidy was often only found out at the motor vehicles office.",
-      now: "Eligibility is worked out from the car’s dates as soon as they’re entered.",
+      was: "Follow-up documents, tax refunds and bonus progress were scattered across the owner’s memory, LINE chats and the office’s paper files.",
+      now: "From registering a car to applying for the recycling bonus, five stages sync in the cloud, and you can see where each car is stuck.",
     },
     {
-      was: "Cash deals, instalments and export sales were mixed together, and cash handed to the courier went unrecorded.",
-      now: "Every car has its own profit line, partner payments are tracked, and each cash hand-off is followed in three steps.",
+      was: "Unpaid fines and taxes usually surfaced only when the office was at the registry, and sorting them out took days.",
+      now: "Subsidy eligibility (car at least 10 years old, owned for at least a year) is worked out the moment the car is registered.",
+    },
+    {
+      was: "Cash deals, monthly accounts and swinging export prices were all recorded together, and month-end reconciliation relied on memory.",
+      now: "Cash and monthly accounts are kept apart, and every export sale price is kept, so profit is clear.",
     },
   ],
   featuresTitle: "How it |works",
   features: [
     {
-      id: "line",
-      title: "LINE is the whole field app",
-      body: "Seven menus, one for each role. Salespeople book tows and add documents through forms inside LINE, drivers mark cars towed and delivered, the courier confirms hand-offs. The bot answers commands like 今日行程 (today’s tows) and understands everyday dates like “tomorrow” or “in five days”.",
-    },
-    {
-      id: "schedule",
-      title: "Booking the tow creates the car",
-      body: "Filling in a tow booking creates the vehicle record in the same step, so nothing is typed twice. Each car moves from awaiting tow to towed to delivered, and the day’s order can be dragged around as plans change.",
-    },
-    {
       id: "progress",
-      title: "Paperwork, car by car",
-      body: "Every car follows the same five stages, from collected through deregistration to the tax refund and the recycling reward. Stages can be skipped when the office works in batches, and the assistant can ask the right salesperson for a missing document in one tap.",
+      title: "Owner’s back office · paperwork tracking",
+      body: "From registering a car to applying for the recycling bonus, all five stages in one view.",
+      alt: "Owner’s back office: paperwork tracking, listing each car’s filing status grouped by date.",
     },
     {
-      id: "rules",
-      title: "Rules that used to live in the owner’s head",
-      body: "Subsidy eligibility (a car at least 10 years old, owned for at least a year) shows as eligible, not eligible or not yet known. Cars can be found by the digits on the plate alone, cars without plates get a short tracking number like T0001, and duplicate photos are caught automatically.",
+      id: "inquiry",
+      title: "Online quote site",
+      body: "A public front door launched in late 2026: leave the car’s details and photos, and someone replies with a quote.",
+      alt: "Online quote site: leave the car’s details and get a quote.",
     },
     {
-      id: "money",
-      title: "Profit, per car",
-      body: "Resale price minus purchase price, plate fee and driver fee, worked out for every car, with weekly and monthly totals and partner payments. The office assistant never sees resale prices or profit.",
+      id: "tow",
+      title: "The driver’s LINE",
+      body: "A tow card with the address and documents to collect, all in one place.",
+      alt: "The driver’s LINE: a tow card with the contact, address and documents to collect.",
+    },
+    {
+      id: "history",
+      title: "A salesperson’s LINE",
+      body: "Salespeople at partner garages check how far their cars have got, without calling.",
+      alt: "A salesperson’s LINE: the cars they sent in, with tax refund and recycling bonus progress.",
     },
   ],
+  shotNote: "From the live system. Names, phone numbers and addresses are sample data or hidden.",
   listenTitle: "Built with the owner, |one change at a time",
   listenIntro: "We shipped in small slices, and the owner tried each one on their own phone. What they said decided what came next.",
   heardLabel: "What the owner said",
@@ -515,50 +408,21 @@ const scrapEn: Case = {
   ],
   surfacesTitle: "What we |built",
   surfaces: [
-    {
-      name: "LINE Official Account",
-      tech: "Messaging API · LIFF",
-      body: "A menu for each of the seven roles, 26 forms inside LINE, chat commands and scheduled reminders. The menu images are drawn by the server.",
-    },
-    {
-      name: "Web back office",
-      tech: "Vue 3 · TypeScript · Bootstrap 5",
-      body: "Today’s schedule, vehicles, office progress, past vehicles, models and prices, partners and a profit summary, with access set by role.",
-    },
-    {
-      name: "Backend",
-      tech: "Laravel 13 · PHP · Sanctum",
-      body: "One set of business rules behind both LINE and the web, a signed LINE webhook, and scheduled jobs for reminders, alerts and photo clean-up.",
-    },
+    { tag: "For the owner", name: "Same-day and booked jobs, one schedule", body: "Drag a last-minute job into place. Bookings far ahead get a reminder before they’re due." },
+    { tag: "For the owner-driver", name: "Tow cards in LINE", body: "Address, contact and documents to collect in one card, which also reports towed and delivered." },
+    { tag: "For the office", name: "Paperwork tracking", body: "From registering a car to the recycling bonus: see which of the five stages each car is stuck at." },
+    { tag: "For the owner and office", name: "Automatic subsidy check", body: "At least 10 years old and owned for a year: worked out when the car is registered, not after the work is wasted." },
+    { tag: "For the owner", name: "Cash and monthly accounts", body: "Every export sale price is recorded, so month-end reconciliation no longer relies on memory." },
+    { tag: "For partner salespeople", name: "Check your cars in LINE", body: "Partner garages and dealership contacts see how far their cars have got, without calling." },
   ],
-  proofTitle: "Built to keep |changing",
-  proofIntro: "The rules of a business like this change every week. Tests are what let us change them quickly without breaking what already works.",
+  proofTitle: "Launch isn’t |the end",
+  proofIntro: "Many needs only show up once a system is in use. We stay with the owner and keep adjusting until it fits.",
   proof: [
-    { n: "860", label: "automated test cases, all passing" },
-    { n: "106", label: "API endpoints behind LINE and the back office" },
-    { n: "26", label: "forms inside LINE, from booking a tow to uploading documents" },
-    { n: "7", label: "LINE menus, one for each role" },
+    { n: "1,108+", label: "updates", sub: "shaped by the owner’s feedback" },
+    { n: "58+", label: "updates a week on average", sub: "and still going since launch" },
+    { n: "1,017+", label: "automated tests", sub: "so changes don’t break what works" },
   ],
-  proofNote: "Counted in the project repository in October 2026.",
   note: "Laravel and LINE were the right tools for a team that already ran its day in LINE. The next product gets its own answer.",
-  visual: {
-    kind: "scrap",
-    sampleNote: "Real interface, sample data.",
-    illustration: "Illustration using the system’s own wording (Chinese UI).",
-    roles: {
-      title: "A LINE menu for each role",
-      list: ["Owner", "Office assistant", "Salesperson", "Document courier", "Driver (tow)", "Driver (drive-in)", "Guest (not linked)"],
-    },
-    stages: ["Collected", "Filed with scrapyard", "Deregistered", "Tax refund", "Recycling reward"],
-    elig: { title: "Subsidy eligibility", states: ["Eligible", "Not eligible", "Not yet known"], plate: "No plate? Tracking number" },
-    formula: { profit: "Profit", resale: "Resale price", purchase: "Purchase price", plate: "Plate fee", driver: "Driver fee" },
-  },
-  alts: {
-    browser: "The vehicle list in the back office: plate, salesperson, model, purchase and resale amounts, subsidy eligibility and tow status.",
-    phone: "A tow notice in the company’s LINE account: a card with the pickup date, address and documents to collect, buttons to view photos and mark the car towed or delivered, and the role menu below.",
-    schedule: "Today’s tow schedule: each car’s plate, salesperson, pickup location and status, with buttons to mark it towed or delivered.",
-    progress: "The office progress board: each car’s current deregistration stage and paperwork status.",
-  },
 };
 
 const scrapZh: Case = {
@@ -566,81 +430,85 @@ const scrapZh: Case = {
   path: "/work/scrap-cars/",
   meta: {
     title: "報廢車收購管理系統案例｜奇斯科技 QI SI",
-    description: "奇斯科技為雙北一家報廢車收購拖吊業者打造的管理系統：業務、司機、送件全在 LINE 完成，業主與行政用網頁後台掌握每一台車。",
+    description: "奇斯科技為雙北一家報廢車業者打造的收購與拖吊管理系統：拖吊、監理、帳務不用再靠業主腦袋記，業主、行政、司機和合作業務都在同一套系統裡。",
   },
   card: {
     kind: "營運管理系統・LINE＋網頁",
-    lede: "業務、司機、送件大哥全在 LINE 上作業；業主和行政在同一個後台，從拖吊到監理站，每台車都看得到。",
+    lede: "業務、司機、送件大哥全在 LINE 上作業；業主和行政在同一個後台，從拖吊到監理站，每台車都看得到。",
   },
   chapter: "案例",
   name: "報廢車收購管理系統",
   nameAlt: "Scrap-car operations",
-  tagline: "從拖車到監理站，|每一台車都在同一個地方。",
+  tagline: "拖吊、監理、帳務，|不用再靠業主|腦袋記",
   status: "2026 年 7 月正式上線",
   summary:
-    "這是為雙北一家報廢車業者打造的管理系統。他們向汽車營業所與修車廠收購報廢車，拖吊回來、到監理站辦理車籍，再轉手出去。業主自己兼開拖車，行政負責跑監理站；業務、司機和送件大哥全部在 LINE 上作業，業主和行政則用網頁後台。兩邊和背後的後端，都由我們打造。",
+    "業主（老闆兼司機）、行政（監理站窗口），原本全靠腦袋和 LINE 對話撐住的流程，現在都在同一套系統裡。動態、預約雙軌排程同畫面，臨時插單直接拖曳換單；收車到退稅、環保獎勵金，五個階段雲端同步不漏追；車齡、持有時間自動判定，補助資格收車當下就知道。",
   facts: [
-    { k: "我們打造", v: "LINE 官方帳號（各角色專屬選單與表單）、網頁後台、後端" },
-    { k: "使用者", v: "業主、行政、合作業務、司機、送件大哥" },
+    { k: "我們打造", v: "LINE\u00a0官方帳號、業主後台、線上詢價網站、後端" },
+    { k: "使用者", v: "業主（老闆兼司機）、行政（監理站窗口）、司機、合作業務" },
     { k: "版本", v: "2026 年 7 月上線，持續更新中" },
     { k: "服務區域", v: "雙北" },
   ],
-  stageCaption: "畫面取自系統實際介面：後台為示意資料；LINE 畫面為實際使用中的拖吊通知，個人資料已模糊處理。",
+  stageCaption: "畫面截自實際系統：業主後台的行政進度追蹤，以及司機的 LINE 拖吊通知。畫面中的人名、電話、地址均為示意或遮蔽處理。",
   demo: {
-    kicker: "示範影片・29 秒",
+    kicker: "29 秒看懂",
     title: "四個核心機制，系統自己怎麼跑",
-    caption: "機制示意動畫：收車當下判定補助資格、行政和業務不必再透過業主、臨時插單和預約排在同一張表、每天早上用 LINE 提醒待拖吊的車。車輛與廠商為示意資料。",
+    caption: "機制示意動畫，車輛與廠商為示意資料。",
     label: "報廢車收購與拖吊管理系統機制動畫說明",
   },
-  beforeTitle: "每天的工作，|變了什麼",
+  beforeTitle: "用了之後|差在哪",
   beforeLabel: "以前",
   afterLabel: "現在",
   before: [
     {
-      was: "當天臨時的拖吊，和兩個月前就約好的預約，全靠業主記在腦袋和 LINE 對話裡。",
-      now: "同一張排程表。預約到了當天會自動排進今日調度，早上 8 點、晚上 9 點還有 LINE 提醒。",
+      was: "行政發現缺件、業務要調舊資料，兩邊都得先問業主，業主還要忙著開車拖吊。",
+      now: "行政勾選缺件，系統自動通知業務；業務自己上系統找自己的車，證件、異動書文件自己下載。",
     },
     {
-      was: "業主每天晚上要回想收了哪幾台車，再從 LINE 翻出照片轉給行政，進度靠紙本追。",
-      now: "業務和司機把資料、照片傳到公司 LINE 官方帳號，系統自動歸到對應的車輛底下。",
+      was: "當天臨時插單、兩個月後的預約，全部只能靠業主腦袋和 LINE 記憶撐著。",
+      now: "動態、預約雙軌排程同畫面，預約到期前自動提醒，插單直接拖曳換單。",
     },
     {
-      was: "能不能申請汰舊換新補助，常常到了監理站才知道。",
-      now: "填好車輛日期，系統當下就判定符不符合補助資格。",
+      was: "收車後的補件、退稅、獎勵金進度，分別卡在業主腦袋、LINE 對話、行政手上的紙本。",
+      now: "收車登錄到環保獎勵金申辦，五個階段雲端同步，卡在哪一步都看得到。",
     },
     {
-      was: "現結、分次付款和外銷混在一起，交給送件大哥的現金也沒有紀錄。",
-      now: "每台車都有自己的利潤，合作對象的款項有帳可查，每一筆現金交付都分三個階段追蹤。",
+      was: "車主欠繳罰單、稅金，通常是行政到監理站現場才發現，一來一回要數天。",
+      now: "車齡滿 10 年、持有滿 1 年的補助資格，收車登錄當下就自動判定。",
+    },
+    {
+      was: "現結、月結、外銷浮動價差，全部混在一起記，月底對帳只能憑印象兜數字。",
+      now: "現結、月結分流記帳，外銷每一筆成交價都留存，利潤清楚可查。",
     },
   ],
   featuresTitle: "系統怎麼|運作",
   features: [
     {
-      id: "line",
-      title: "LINE 就是現場用的 App",
-      body: "七種角色，各有專屬選單。業務在 LINE 裡用表單預約拖吊、補件，司機回報已拖吊、已交車，送件大哥確認簽收。聊天室輸入「今日行程」就能查行程，「明天」「五天後」這種口語日期也看得懂。",
-    },
-    {
-      id: "schedule",
-      title: "預約拖吊，就是建立車輛",
-      body: "填寫拖吊預約的同時就建立車輛資料，同一台車不用輸入兩次。每台車從待拖吊、已拖未交車到已交車，當天的順序也能隨時拖曳調整。",
-    },
-    {
       id: "progress",
-      title: "行政進度，一台一台追",
-      body: "每台車都走同樣五個階段：完成拖吊、報廢廠開單、監理站車籍處理、退稅，到環保獎勵金。行政一次處理很多台時可以跳過階段，缺文件時一鍵就能通知負責的業務補件。",
+      title: "業主後台．行政進度追蹤",
+      body: "收車登錄到環保獎勵金申辦，五個階段一次看完。",
+      alt: "業主後台：行政進度追蹤，按日期分組列出每台車的送件狀態。",
     },
     {
-      id: "rules",
-      title: "原本只在業主腦中的規則",
-      body: "補助資格（車齡滿 10 年、持有滿 1 年）分成符合、不符合、尚未判定三種狀態。只輸入車牌數字就查得到車，沒車牌的車自動配發 T0001 這樣的短編號，重複上傳的照片也會自動擋下。",
+      id: "inquiry",
+      title: "線上詢價網站",
+      body: "2026 年底新上線的對外窗口，留資料、傳照片，專人回覆估價。",
+      alt: "線上詢價網站：留下車輛資料，專人回覆估價。",
     },
     {
-      id: "money",
-      title: "每台車的利潤",
-      body: "賣車金額扣掉收購金額、牌照費和司機費，每台車的利潤自動算好，還有週、月利潤總覽與合作對象款項。行政看不到賣車金額和利潤。",
+      id: "tow",
+      title: "司機的 LINE",
+      body: "拖吊通知卡片，地址、資料一次看完。",
+      alt: "司機的 LINE 畫面：收到拖吊通知卡片，含聯絡人、地址、需收資料。",
+    },
+    {
+      id: "history",
+      title: "業務的 LINE",
+      body: "配合的修車廠業務，自己查送來的車辦到哪，不用再打電話問。",
+      alt: "業務的 LINE 畫面：查詢自己送來的歷史車輛，顯示退稅與獎勵金辦理進度。",
     },
   ],
+  shotNote: "截自實際系統，人名、電話、地址均為示意或遮蔽處理。",
   listenTitle: "跟業主一起，|一次改一點",
   listenIntro: "我們一小段一小段地交付，業主用自己的手機實際試過每一版，業主的回饋決定下一步做什麼。",
   heardLabel: "業主說",
@@ -665,78 +533,24 @@ const scrapZh: Case = {
   ],
   surfacesTitle: "我們|打造的部分",
   surfaces: [
-    {
-      name: "LINE 官方帳號",
-      tech: "Messaging API · LIFF",
-      body: "七種角色各自的選單、26 個 LINE 內表單、聊天指令與排程提醒。圖文選單的圖片由伺服器自動產生。",
-    },
-    {
-      name: "網頁後台",
-      tech: "Vue 3 · TypeScript · Bootstrap 5",
-      body: "今日調度、車輛管理、行政進度、歷史車輛、車型與價格、合作對象和利潤總覽，依角色控管權限。",
-    },
-    {
-      name: "後端服務",
-      tech: "Laravel 13 · PHP · Sanctum",
-      body: "LINE 和網頁共用同一套商業規則，LINE Webhook 驗證簽章，排程工作負責提醒、通知與照片清理。",
-    },
+    { tag: "業主用", name: "動態／預約雙軌排程", body: "臨時插單直接拖曳換單，遠期預約到期前自動提醒。" },
+    { tag: "業主兼司機用", name: "LINE 拖吊通知卡", body: "地址、聯絡人、需收資料一次看完，已拖未交車、已交車都在同一張卡回報。" },
+    { tag: "行政用", name: "行政進度追蹤", body: "收車登錄到環保獎勵金申辦，五個階段卡在哪一步都看得到。" },
+    { tag: "業主、行政用", name: "補助資格自動判定", body: "車齡滿 10 年、持有滿 1 年，收車登錄當下就算好，不用事後才發現白忙。" },
+    { tag: "業主用", name: "現結／月結財務記帳", body: "外銷浮動價差逐筆留存，月底對帳不用再憑印象兜數字。" },
+    { tag: "合作業務用", name: "LINE 查自己送來的車", body: "配合的修車廠、營業所窗口，自己查辦到哪，不用再打電話問。" },
   ],
-  proofTitle: "規則常常變，|系統跟得上",
-  proofIntro: "這種生意的規則每週都在調整。有測試在，我們才能改得快，又不會弄壞原本好好的功能。",
+  proofTitle: "上線|不是結案",
+  proofIntro: "很多需求是用了才知道，我們會陪著業主一起把系統改到順手。",
   proof: [
-    { n: "860", label: "個自動化測試案例，全數通過" },
-    { n: "106", label: "個 API 端點，撐起 LINE 與網頁後台" },
-    { n: "26", label: "個 LINE 內表單，從預約拖吊到上傳文件" },
-    { n: "7", label: "套 LINE 選單，每種角色各一套" },
+    { n: "1,108+", label: "次更新", sub: "跟著業主回饋一路改" },
+    { n: "58+", label: "平均每週更新次數", sub: "上線後一直沒停" },
+    { n: "1,017+", label: "項自動化測試", sub: "改得再多也不怕弄壞" },
   ],
-  proofNote: "數字為 2026 年 10 月於專案程式庫中實際統計。",
   note: "對一個每天都在 LINE 上跑業務的團隊來說，Laravel 加上 LINE 是最適合的組合。下一個產品，會有屬於它的答案。",
-  visual: {
-    kind: "scrap",
-    sampleNote: "實際介面，資料為示意。",
-    illustration: "示意圖，文字取自系統實際用語。",
-    roles: { title: "每種角色，各有一套 LINE 選單", list: ["業主", "行政", "業務", "送件大哥", "司機（拖車）", "司機（自行開）", "訪客（未綁定）"] },
-    stages: ["完成拖吊", "報廢廠開單", "車籍處理", "退稅", "環保獎勵金"],
-    elig: { title: "補助資格", states: ["符合", "不符合", "尚未判定"], plate: "沒有車牌？追蹤編號" },
-    formula: { profit: "利潤", resale: "賣車金額", purchase: "收購金額", plate: "牌照費", driver: "司機費" },
-  },
-  alts: {
-    browser: "後台的車輛管理：車牌、業務、車型、收購與賣車金額、補助資格和拖吊狀態。",
-    phone: "公司 LINE 官方帳號裡的拖吊通知：卡片列出拖吊日期、地址與需收資料，可查看照片、標記已拖未交車或已交車，下方是角色選單。",
-    schedule: "今日調度：每台車的車牌、業務、拖車地點與狀態，以及標記已拖未交車、已交車的按鈕。",
-    progress: "行政進度追蹤：每台車目前的車籍處理階段與送件狀態。",
-  },
 };
 
-// Shop illustrations reuse the app's own wording (Chinese UI): the customer order card
-// (docs/assets/line-flex/customer-placed-transfer.json) and the AI copy dialog (AiCopyDialog.vue). Shared by both languages.
-const SHOP_VISUAL = {
-  serp: {
-    site: "WAWA HOUSE 泰香旺旺屋",
-    url: "https://wawahouse1688.com › products",
-    title: "玫瑰淡香水｜WAWA HOUSE",
-    desc: "清新玫瑰揉合白麝香，溫柔不甜膩，適合上班日和約會。",
-    rich: ["NT$1,280", "有現貨"],
-  },
-  order: {
-    title: "訂單成立，請完成匯款",
-    steps: ["訂單成立", "付款完成", "已出貨"],
-    rows: [
-      ["應付金額", "NT$ 1,746"],
-      ["匯款期限", "2026/11/18 23:59"],
-      ["訂單編號", "W2611016001"],
-    ] as [string, string][],
-    button: "查看訂單／回報匯款",
-  },
-  ai: {
-    head: "AI 幫我寫：玫瑰淡香水",
-    draft: "清新玫瑰揉合白麝香，溫柔不甜膩，適合上班日和約會。",
-    ask: "簡介改成偏送禮的感覺",
-    revised: "想送喜歡玫瑰的人？清新玫瑰揉合白麝香，溫柔不甜膩。",
-    apply: "套用這版",
-    note: "套用後仍要按「儲存」",
-  },
-};
+// ---------------------------------------------------------------- WAWA HOUSE
 
 const shopEn: Case = {
   slug: "wawa-house",
@@ -745,7 +559,7 @@ const shopEn: Case = {
   meta: {
     title: "WAWA HOUSE site and shop case study — QI SI",
     description:
-      "How QI SI built WAWA HOUSE’s own website and shop: a storefront search engines can read, LINE membership and staff pages, and an admin where AI drafts the product copy.",
+      "How QI SI built WAWA HOUSE’s brand website, admin and LINE membership: a fragrance and beauty shop that sold on Shopee for ten years now has a website of its own.",
   },
   card: {
     kind: "Shop website · Web + LINE",
@@ -754,74 +568,94 @@ const shopEn: Case = {
   chapter: "Case study",
   name: "WAWA HOUSE",
   nameAlt: "泰香旺旺屋",
-  tagline: "A shop’s own home, where customers find it and buy.",
+  tagline: "Ten years on Shopee. |Now a website of its own.",
   status: "Live since October 2026",
   summary:
-    "WAWA HOUSE, a Taiwanese shop for perfume, home fragrance and beauty products, had mostly sold through large shopping platforms. It wanted a home of its own: a site people can find on Google, and customers who stay in touch through LINE. We built the storefront and checkout, LINE membership, and a back office the owner and staff run themselves, and we have kept shipping changes since launch.",
+    "WAWA HOUSE is a fragrance and beauty shop that has sold on Shopee for years. This time we built its brand website, admin and LINE membership system. A website of its own means it isn’t only seen through Shopee and ETMall. Customers order, check progress and get updates straight from the LINE Official Account. Staff list products in the admin, where AI also helps write the product copy.",
   facts: [
-    { k: "We built", v: "Storefront and checkout, LINE Official Account with member and staff pages, admin, backend" },
+    { k: "We built", v: "Brand website, admin, LINE membership system" },
     { k: "Used by", v: "Shoppers, the owner and staff" },
     { k: "Release", v: "Live since October 2026, still shipping" },
-    { k: "Sells", v: "Perfume, home fragrance, beauty" },
+    { k: "Sells", v: "Fragrance and beauty" },
   ],
-  stageCaption:
-    "Real screens from the system (Chinese UI): the catalogue and a product page on a phone. Products, photos and prices are sample data.",
+  stageCaption: "Screen from the live system (Chinese UI): the brand website’s home page. Real customer details are hidden.",
   demo: {
-    kicker: "Demo · 30 seconds",
-    title: "How AI drafts the copy, and how shipping and points add up",
-    caption:
-      "An animated walkthrough (Chinese UI): the admin’s “AI, write it for me” product copy, same-day delivery priced by distance, and points for purchases and for referring a friend.",
+    kicker: "30 seconds",
+    title: "How the admin helps write copy, and works out shipping",
+    caption: "An animated walkthrough (Chinese UI). Products and prices are sample data.",
     label: "WAWA HOUSE website and admin demo video",
   },
-  beforeTitle: "What changed for the |shop",
+  beforeTitle: "What changed |once it was in use",
   beforeLabel: "Before",
   afterLabel: "Now",
   before: [
     {
-      was: "Customers met the shop on large shopping platforms. It had no site of its own that search could find.",
-      now: "Its own storefront, rendered on the server, with structured data and a share preview on every product page.",
+      was: "Customers only met the brand through Shopee and ETMall, so it never built an audience of its own.",
+      now: "A website of its own that Google finds, and a LINE Official Account for its own regulars.",
     },
     {
-      was: "Bank transfers were arranged in plain-text chat, which the owner worried could look like a scam.",
-      now: "Customers get a branded LINE card at each step: order placed, payment received, shipped.",
+      was: "Product descriptions were typed one by one, and staff got stuck not knowing what to write.",
+      now: "In the admin, “Write with AI” drafts the copy first. Staff type feedback to tweak it, and apply it only when happy.",
     },
     {
-      was: "Hundreds of products were waiting for copy, written one by one.",
-      now: "AI drafts it from the name, category and photos. Staff ask for changes and apply only what they approve.",
+      was: "Questions about delivery and shipping costs were answered one by one by hand.",
+      now: "Common questions are listed on the product page. Anyone who still wants to ask can, and LINE tells the shop to reply.",
     },
     {
-      was: "Every order was followed by hand: wait for the transfer, check the bank, then ship.",
-      now: "Orders sort themselves into to ship, awaiting payment and shipped. Unpaid orders cancel when they expire, and staff confirm and ship in batches from LINE.",
+      was: "Shopee and ETMall set the rules, which made reaching new customers hard.",
+      now: "A website of its own lets the shop try new services that suit its customers. Same-day delivery is one: the fee is worked out from the distance automatically.",
+    },
+    {
+      was: "Customers bought once and were never heard from again, with no reason to come back or tell a friend.",
+      now: "Purchases earn points, and referrals earn points for both sides. Building regulars no longer depends on a platform.",
     },
   ],
   featuresTitle: "How it |works",
   features: [
     {
-      id: "seo",
-      title: "A site search engines can read",
-      body: "Product pages are rendered on the server, so search engines see the full content, with product and FAQ structured data, a sitemap, and share previews that use each product’s own photo. Categories nest, from perfume down to woody or floral, and a journal of fragrance articles links to the products it mentions.",
+      id: "web",
+      title: "Brand website home page",
+      body: "The brand story and the LINE Official Account QR code, right on the first screen.",
+      alt: "WAWA HOUSE’s brand website home page, with the LINE Official Account QR code.",
     },
     {
-      id: "checkout",
-      title: "Members through LINE",
-      body: "Adding to the cart needs no account. At checkout, customers sign in with LINE in one tap, and the address they type is saved for next time. From then on, the order, the payment and the shipment each arrive as a LINE card. Sold-out items take restock sign-ups, and a cart left alone for three hours gets one reminder.",
+      id: "products",
+      title: "Product list and filters",
+      body: "Filter by brand, scent family, size, who it’s for and price, so products stay easy to find as the range grows.",
+      alt: "Product list: filters for brand, category, size, who it’s for and price.",
     },
     {
-      id: "staff",
-      title: "Staff run the shop from LINE",
-      body: "Staff who link their LINE see a menu of their own: overview, to ship, payment checks and questions waiting for a reply. They confirm bank transfers one at a time or several at once, and can undo a mistake. Once a day, one card lists the transfers due within 24 hours, instead of a message per order.",
+      id: "detail",
+      title: "Product page",
+      body: "Choose a variant and buy straight away, with a welcome offer the first time you sign in with LINE.",
+      alt: "Product page: variant choice, add-to-cart and buy-now buttons, and a welcome offer for LINE sign-in.",
+    },
+    {
+      id: "inquiry",
+      title: "FAQ and product questions",
+      body: "Common questions come first; only a real question notifies the shop in LINE, so no one has to watch every message.",
+      alt: "The product page’s FAQ and question form; questions notify the shop in LINE.",
     },
     {
       id: "ai",
-      title: "AI writes the first draft",
-      body: "On the product form, AI drafts the summary, the description and each variant’s text, following a style guide the owner keeps. Staff ask for changes in plain words, and AI edits only what they point to. If it can’t confirm a perfume’s notes, it says so instead of guessing. Nothing is saved until staff apply the draft and press save.",
+      title: "Admin · Write with AI",
+      body: "Drafts in the brand’s style first; staff type feedback and go back and forth.",
+      alt: "The admin’s “Write with AI” dialog: given a product name, AI drafts copy and flags what it isn’t sure of.",
     },
     {
-      id: "admin",
-      title: "Everything else, in one back office",
-      body: "Orders, products with variants, stock and sale prices, promotions, gift offers, vouchers, refunds, sales reports and staff accounts. Settings pages preview the storefront as you type, so the owner sees the result before saving.",
+      id: "shipping",
+      title: "Admin · same-day delivery fees",
+      body: "Base fee, distance covered and the charge beyond it are all adjustable, and the system works out the fee for the customer.",
+      alt: "Shop settings in the admin: same-day delivery base fee, distance covered, and the charge per extra kilometre.",
+    },
+    {
+      id: "points",
+      title: "Admin · points and referrals",
+      body: "Set how much spending earns a point and the redemption cap, and see business figures like points liability.",
+      alt: "Points settings in the admin: earning rules, points liability, points issued this month, and referrals.",
     },
   ],
+  shotNote: "From the live system. Real customer details are hidden.",
   listenTitle: "Shaped by the people |using it",
   listenIntro: "The owner and staff used each release for real, and what they ran into decided what we changed next.",
   heardLabel: "What came up",
@@ -846,49 +680,21 @@ const shopEn: Case = {
   ],
   surfacesTitle: "What we |built",
   surfaces: [
-    {
-      name: "Storefront and checkout",
-      tech: "Laravel · Blade",
-      body: "Catalogue, search, cart, checkout, events, a fragrance journal and order pages, rendered on the server for search.",
-    },
-    {
-      name: "LINE Official Account",
-      tech: "Messaging API · LINE Login · LIFF",
-      body: "Separate menus for customers and staff, a member area and five staff pages inside LINE, and a card at every step.",
-    },
-    {
-      name: "Admin",
-      tech: "Vue 3 · TypeScript · Inertia.js",
-      body: "Orders, products, LINE, Instagram, reports and settings, with live previews, for the owner and staff.",
-    },
-    {
-      name: "Backend",
-      tech: "Laravel 13 · PHP · ECPay · Claude API",
-      body: "Prices, stock and promotions worked out on the server, ECPay payments and invoices built in to switch on in stages, and AI copy that never saves itself.",
-    },
+    { tag: "For shoppers", name: "Brand website with filters", body: "Filter by scent family, who it’s for and price range. SEO done, so Google finds it." },
+    { tag: "For shoppers", name: "LINE member centre", body: "Order progress, points, coupons and product questions, all handled in LINE." },
+    { tag: "For the owner and staff", name: "AI-written product copy", body: "Drafts in the brand’s copy style first, revised back and forth in conversation, applied only when happy." },
+    { tag: "For the owner and staff", name: "Same-day delivery fees", body: "Distance, base fee and the charge per extra kilometre, set in the admin, so no one has to quote on the spot." },
+    { tag: "For the owner and staff", name: "Points and referrals", body: "Set the points rules and redemption rate yourself, and see business figures like points liability." },
+    { tag: "For the owner and staff", name: "Orders and payments", body: "Bank transfers and 7-Eleven cash on pickup, with refunds and e-invoices handled in one place." },
   ],
-  proofTitle: "A complete shop, |down to the rules",
-  proofIntro: "Selling online means money, stock and promises to customers. The rules underneath have to hold.",
+  proofTitle: "Launch isn’t |the end",
+  proofIntro: "Many needs only show up once a system is in use. We stay with the owner and keep adjusting until it fits.",
   proof: [
-    { n: "754", label: "automated tests in the backend" },
-    { n: "211", label: "routes behind the storefront, the admin and the LINE pages" },
-    { n: "5", label: "staff pages inside LINE: overview, shipping, payment checks, replies, restock" },
-    { n: "8", label: "scheduled jobs, including cancelling expired unpaid orders and the daily payment reminder" },
+    { n: "950+", label: "updates", sub: "shaped by the owner’s feedback" },
+    { n: "100+", label: "updates a week on average", sub: "and still going since launch" },
+    { n: "930+", label: "automated tests", sub: "so changes don’t break what works" },
   ],
-  proofNote: "Counted in the project repository in November 2026.",
   note: "Laravel, Vue and LINE fit a shop whose customers already talk to it in LINE. The next product gets its own answer.",
-  visual: {
-    kind: "shop",
-    sampleNote: "Real interface, sample data.",
-    illustration: "Illustration using the system’s own wording (Chinese UI).",
-    ...SHOP_VISUAL,
-  },
-  alts: {
-    browser: "The storefront catalogue: a search box, category and tag filters, and perfume product cards with prices.",
-    phone: "A product page on a phone: photo, price, quantity, and add-to-cart and buy-now buttons.",
-    transfers: "The payment-check page inside LINE: bank-transfer orders with the amount, the last five digits of the transfer and the deadline.",
-    admin: "The admin order list on the awaiting-payment tab: three bank-transfer orders with amounts and deadlines, and buttons to confirm several transfers or notify customers.",
-  },
 };
 
 const shopZh: Case = {
@@ -897,7 +703,7 @@ const shopZh: Case = {
   site: { label: "前往 wawahouse1688.com", href: "https://wawahouse1688.com/" },
   meta: {
     title: "泰香旺旺屋 WAWA HOUSE 官網與購物系統案例｜奇斯科技 QI SI",
-    description: "奇斯科技為香氛選物店泰香旺旺屋打造的官網與購物系統：Google 讀得懂的官網、LINE 會員與管理員頁面，以及會用 AI 幫忙寫商品文案的管理後台。",
+    description: "奇斯科技為泰香旺旺屋打造的品牌官網＋後台＋LINE 會員系統：經營蝦皮多年的香氛美妝店，這次換自己的官網上場。",
   },
   card: {
     kind: "選物店官網與購物・網站＋LINE",
@@ -906,72 +712,94 @@ const shopZh: Case = {
   chapter: "案例",
   name: "泰香旺旺屋",
   nameAlt: "WAWA HOUSE",
-  tagline: "有了自己的家，|客人找得到也買得到。",
+  tagline: "蝦皮賣了十年，|這次換自己的官網|上場",
   status: "2026 年 10 月上線",
   summary:
-    "泰香旺旺屋（WAWA HOUSE）是台灣一家販售香水、居家香氛與彩妝保養的選物店，原本主要透過大型購物平台銷售，想要有一個屬於自己的地方：在 Google 搜得到，客人也能透過 LINE 跟店家保持聯繫。前台與結帳、LINE 會員，以及業主和員工自己就能操作的後台，都由我們打造，上線之後也持續更新。",
+    "泰香旺旺屋，經營蝦皮多年的香氛美妝店，這次做的是品牌官網＋後台＋LINE 會員系統。自己的官網，不是只能靠蝦皮、東森被看到；LINE 官方帳號直接下單、查進度、收通知；後台自己上架，AI 還能幫忙寫商品文案。",
   facts: [
-    { k: "我們打造", v: "官網與結帳、LINE 官方帳號（會員與管理員頁面）、管理後台、後端" },
+    { k: "我們打造", v: "品牌官網、管理後台、LINE\u00a0會員系統" },
     { k: "使用者", v: "消費者、業主與員工" },
     { k: "版本", v: "2026 年 10 月上線，持續更新中" },
-    { k: "品類", v: "香水、居家香氛、彩妝保養" },
+    { k: "品類", v: "香氛美妝" },
   ],
-  stageCaption: "畫面取自系統實際介面：商品列表，以及手機上的商品頁。商品、照片與價格為示意資料。",
+  stageCaption: "畫面截自正式上線的系統：品牌官網首頁。畫面中的真實客戶資料均已遮蔽處理。",
   demo: {
-    kicker: "示範影片・30 秒",
-    title: "AI 怎麼幫忙寫文案，運費和點數怎麼自動算",
-    caption: "操作示意動畫：後台「AI 幫我寫」商品文案、當天配送依距離試算運費、消費轉點數與推薦好友。",
+    kicker: "30 秒看懂",
+    title: "後台怎麼幫忙寫文案，怎麼自動試算運費",
+    caption: "操作示意動畫，商品與金額為示意。",
     label: "泰香旺旺屋品牌官網與後台操作示範影片",
   },
-  beforeTitle: "店家的日常，|變了什麼",
+  beforeTitle: "用了之後|差在哪",
   beforeLabel: "以前",
   afterLabel: "現在",
   before: [
     {
-      was: "客人都是在大型購物平台上認識這家店，店家自己沒有一個搜尋得到的網站。",
-      now: "有了自己的官網，伺服器端渲染，每個商品頁都有結構化資料和分享預覽。",
+      was: "客人只能透過蝦皮、東森認識品牌，品牌自己的客群一直養不起來。",
+      now: "自己的官網，Google 搜得到；LINE 官方帳號直接養自己的熟客。",
     },
     {
-      was: "匯款靠聊天室的純文字對話往來，業主擔心被客人誤會是詐騙。",
-      now: "訂單成立、付款完成、已出貨，每一步客人都會收到有品牌感的 LINE 卡片。",
+      was: "商品介紹一款一款手打，文案卡很久，員工不知道怎麼下筆。",
+      now: "後台「AI 幫我寫」先出草稿，員工打字回饋微調，滿意才套用。",
     },
     {
-      was: "上百個商品等著上架，文案只能一個一個手打。",
-      now: "AI 依名稱、分類和照片先寫草稿，員工打字要求修改，滿意了才套用。",
+      was: "客人問到貨、問運費，要一一人工回覆。",
+      now: "常見問題先列在商品頁，真的要問，LINE 直接通知店家回覆。",
     },
     {
-      was: "每筆訂單都靠人工追：等客人匯款、對帳，再出貨。",
-      now: "訂單自動分成待出貨、待付款、已出貨；逾期沒付款自動取消，確認收款和出貨在 LINE 裡就能批次完成。",
+      was: "蝦皮、東森規則都訂好了，想拓展新客群也很難。",
+      now: "客製化官網，照客群能接受的範圍開發新業務；網站中的當天配送就是其中一個例子：依距離、里程自動算運費。",
+    },
+    {
+      was: "客人買完就沒下文，沒有回購、介紹朋友的誘因。",
+      now: "消費轉點數、推薦好友雙方拿點數，養自己的熟客不用再靠平台。",
     },
   ],
   featuresTitle: "系統怎麼|運作",
   features: [
     {
-      id: "seo",
-      title: "Google 讀得懂的官網",
-      body: "商品頁由伺服器端渲染，搜尋引擎能讀到完整內容，還有商品與常見問題的結構化資料、sitemap，分享出去的預覽圖就是商品自己的照片。分類可以多層，從香水再分木質調、花香調；香氛專欄的文章會連回文中提到的商品。",
+      id: "web",
+      title: "品牌官網首頁",
+      body: "品牌故事、LINE 官方帳號 QR code 都在第一個畫面。",
+      alt: "泰香旺旺屋品牌官網首頁，含 LINE 官方帳號 QR code。",
     },
     {
-      id: "checkout",
-      title: "用 LINE 就是會員",
-      body: "加入購物車不用登入。到了結帳頁，按一下就能用 LINE 登入，第一次填的收件資料會存起來，下次自動帶入。之後訂單成立、付款、出貨，都會用 LINE 卡片通知。售完的商品可以登記到貨通知，購物車放了三小時沒結帳，也會提醒一次。",
+      id: "products",
+      title: "商品列表與篩選",
+      body: "依品牌、香調、規格、適用對象、價格都能篩，商品一多也找得到。",
+      alt: "商品列表頁：依品牌、品項、規格、適用對象、價格多重篩選。",
     },
     {
-      id: "staff",
-      title: "員工在 LINE 裡顧店",
-      body: "綁定 LINE 的員工會看到專屬的「管理」選單：總覽、待出貨、匯款確認、待回覆。銀行轉帳可以一筆一筆確認，也能一次勾選好幾筆，按錯了還能回溯。每天一張卡片列出 24 小時內到期的匯款，不會每筆訂單都跳一則通知。",
+      id: "detail",
+      title: "商品詳情頁",
+      body: "多款式選擇、直接購買，首次用 LINE 登入還有新朋友優惠。",
+      alt: "商品詳情頁：多款式選擇、加入購物車與直接購買按鈕、新朋友 LINE 登入優惠。",
+    },
+    {
+      id: "inquiry",
+      title: "常見問題與商品詢問",
+      body: "先列常見問題，真的要問才用 LINE 通知店家，不用全部人工盯著回。",
+      alt: "商品頁常見問題與商品詢問區塊，詢問會用 LINE 通知店家。",
     },
     {
       id: "ai",
-      title: "AI 先寫第一版",
-      body: "商品表單上按「AI 幫我寫」，AI 會照業主維護的風格指南，寫出簡介、完整介紹和每個款式的說明。員工直接打字要求修改，AI 只改提到的地方；查不到確定的香調，就老實說，不會亂猜。員工按下「套用這版」、再按儲存，才算數。",
+      title: "後台．AI 幫我寫",
+      body: "照品牌風格先出草稿，員工打字回饋就能來回修改。",
+      alt: "後台「AI 幫我寫」對話框：輸入商品名稱，AI 產出文案草稿並誠實標註不確定的資訊。",
     },
     {
-      id: "admin",
-      title: "其他的事，一個後台就夠",
-      body: "訂單、商品款式、庫存與特價、促銷活動、贈品、票券、退款、營收報表和員工帳號都在這裡。設定頁面邊打字邊預覽前台，存檔前就知道排版長什麼樣子。",
+      id: "shipping",
+      title: "後台．當天配送運費試算",
+      body: "基本費、涵蓋里程、超出里程加價都能自己調，系統自動算給客人看。",
+      alt: "後台購物設定：當天配送基本費、涵蓋里程、超出里程加價規則。",
+    },
+    {
+      id: "points",
+      title: "後台．點數與推薦好友",
+      body: "消費多少轉幾點、折抵上限自己訂，還看得到「點數負債」這種經營數字。",
+      alt: "後台點數設定：消費轉點數規則、點數負債、本月發放、推薦好友。",
     },
   ],
+  shotNote: "截自正式上線的系統，真實客戶資料均已遮蔽處理。",
   listenTitle: "跟著使用的人，|一起長出來",
   listenIntro: "業主和員工每一版都實際拿來用，他們遇到的狀況，決定了下一步要改什麼。",
   heardLabel: "遇到的狀況",
@@ -996,55 +824,284 @@ const shopZh: Case = {
   ],
   surfacesTitle: "我們|打造的部分",
   surfaces: [
-    {
-      name: "官網與結帳",
-      tech: "Laravel · Blade",
-      body: "商品型錄、搜尋、購物車、結帳、活動、香氛專欄與訂單頁，由伺服器端渲染，讓搜尋引擎讀得到。",
-    },
-    {
-      name: "LINE 官方帳號",
-      tech: "Messaging API · LINE Login · LIFF",
-      body: "客人與員工各一套圖文選單、LINE 裡的會員中心和五個管理員頁面，每一步都有卡片通知。",
-    },
-    {
-      name: "管理後台",
-      tech: "Vue 3 · TypeScript · Inertia.js",
-      body: "訂單、商品、LINE、IG、報表與設定，附即時預覽，業主和員工自己就能操作。",
-    },
-    {
-      name: "後端服務",
-      tech: "Laravel 13 · PHP · 綠界 ECPay · Claude API",
-      body: "價格、庫存和促銷一律由伺服器計算；綠界金流與電子發票已串好、分階段開放；AI 寫的文案絕不自動存檔。",
-    },
+    { tag: "客人用", name: "品牌官網＋商品篩選", body: "香調、適用對象、價格區間都能篩，SEO 做好，Google 搜得到。" },
+    { tag: "客人用", name: "LINE 會員中心", body: "訂單進度、點數、優惠票券、商品詢問，都在 LINE 裡一次搞定。" },
+    { tag: "業主、員工用", name: "AI 幫我寫商品文案", body: "照品牌文案風格先出草稿，對話來回修改，滿意才套用。" },
+    { tag: "業主、員工用", name: "當天配送運費試算", body: "距離、基本費、超出里程加價，後台設定好，不用現場喊價。" },
+    { tag: "業主、員工用", name: "消費點數與推薦好友", body: "點數規則、兌換比例自己調，還看得到「點數負債」這種經營數字。" },
+    { tag: "業主、員工用", name: "訂單與金流管理", body: "銀行轉帳、7-11 取貨付款，退款、電子發票一次處理。" },
   ],
-  proofTitle: "購物系統，|每條規則都站得住",
-  proofIntro: "在網路上賣東西，牽涉到錢、庫存和對客人的承諾，底下的規則必須站得住。",
+  proofTitle: "上線|不是結案",
+  proofIntro: "很多需求是用了才知道，我們會陪著業主一起把系統改到順手。",
   proof: [
-    { n: "754", label: "個後端自動化測試" },
-    { n: "211", label: "條路由，撐起官網、後台與 LINE 頁面" },
-    { n: "5", label: "個 LINE 管理員頁面：總覽、出貨、匯款確認、待回覆、待補貨" },
-    { n: "8", label: "個排程工作，包括取消逾期未付款的訂單，以及每天的匯款到期提醒" },
+    { n: "950+", label: "次更新", sub: "跟著業主回饋一路改" },
+    { n: "100+", label: "平均每週更新次數", sub: "上線後一直沒停" },
+    { n: "930+", label: "項自動化測試", sub: "改得再多也不怕弄壞" },
   ],
-  proofNote: "數字為 2026 年 11 月於專案程式庫中實際統計。",
   note: "對一家客人本來就用 LINE 聯絡的店來說，Laravel、Vue 加上 LINE 是最適合的組合。下一個產品，會有屬於它的答案。",
-  visual: {
-    kind: "shop",
-    sampleNote: "實際介面，資料為示意。",
-    illustration: "示意圖，文字取自系統實際用語。",
-    ...SHOP_VISUAL,
-  },
-  alts: {
-    browser: "官網的商品列表：搜尋框、分類與標籤篩選，以及標示價格的香水商品卡片。",
-    phone: "手機上的商品頁：商品照片、價格、數量，以及加入購物車與直接購買按鈕。",
-    transfers: "LINE 裡的匯款確認頁：每筆銀行轉帳訂單的金額、帳號末五碼與匯款期限。",
-    admin: "後台訂單的待付款分頁：三筆宅配銀行轉帳的金額與匯款期限，以及一次確認多筆收款或通知客人的按鈕。",
-  },
 };
 
+// ---------------------------------------------------------------- laundry and shoe-care counter
+
+const laundryEn: Case = {
+  slug: "laundry-counter",
+  path: "/en/work/laundry-counter/",
+  meta: {
+    title: "Laundry and shoe-care counter case study — QI SI",
+    description:
+      "How QI SI built an online counter for laundries and shoe-care shops: the shop’s website, online booking, order progress and LINE updates in one system. Tap once when an order is done, and the customer hears in LINE.",
+  },
+  card: {
+    kind: "Online counter · Web + LINE",
+    lede: "Tap once when an order is done and the customer hears in LINE. The shop’s website, online booking and order progress live in one system.",
+  },
+  chapter: "Case study",
+  name: "Laundry & shoe care counter",
+  nameAlt: "洗衣洗鞋線上櫃台",
+  tagline: "No more “is it |ready yet?”",
+  status: "Demo live since December 2026",
+  summary:
+    "Tap once when an order is ready, and the customer hears in LINE straight away. It works for laundries and shoe and bag care shops alike, with the website, booking and order progress all in one. Nothing to build from scratch: set it up and go live.",
+  facts: [
+    { k: "We built", v: "Shop website, LINE Official Account, order entry and board, admin" },
+    { k: "Used by", v: "Customers, and the shop’s owner and staff" },
+    { k: "Release", v: "Demo live since December 2026, still shipping" },
+    { k: "For", v: "Laundries, and shoe and bag care shops" },
+  ],
+  stageCaption: "Screens from the demo site (Chinese UI): the shop’s website and a customer’s LINE. The shop and its data are sample data.",
+  demo: {
+    kicker: "40 seconds",
+    title: "How customers hear it’s done, and how orders and payments work",
+    caption: "An animated walkthrough (Chinese UI). Customers and orders are sample data.",
+    label: "Laundry and shoe-care counter demo video",
+  },
+  beforeTitle: "What changes |once it’s in use",
+  beforeLabel: "Before",
+  afterLabel: "Now",
+  before: [
+    {
+      was: "“Are my shoes ready?” Phone calls and LINE messages, all day.",
+      now: "Tap once when it’s done, and the customer hears in LINE automatically.",
+    },
+    {
+      was: "Handwritten tickets, and ages spent hunting for one.",
+      now: "Type a phone number to bring up a returning customer. Items and add-ons are priced automatically.",
+    },
+    {
+      was: "Bank transfers checked one by one, and no clear record of who had paid.",
+      now: "Confirm a payment as soon as it shows up, and every order’s payment status is clear.",
+    },
+    {
+      was: "Finding which orders were done but not collected meant searching the racks item by item.",
+      now: "A three-column board (to receive, in progress, ready) shows where every order is at a glance.",
+    },
+    {
+      was: "A website and price list meant finding someone else to make them.",
+      now: "The website, price list and online booking all live in the same system.",
+    },
+    {
+      was: "Knowing this month’s takings meant adding everything up by hand.",
+      now: "Daily takings and monthly revenue, worked out in the reports.",
+    },
+  ],
+  featuresTitle: "How it |works",
+  features: [
+    {
+      id: "web",
+      title: "Shop website",
+      body: "Services, price list and shop details. Customers look and book for themselves.",
+      alt: "The shop website’s home page: services and a button to book a pickup or drop-off.",
+    },
+    {
+      id: "board",
+      title: "Order board",
+      body: "See where every order is at a glance, and tap to move it to the next step.",
+      alt: "The order board in the shop’s admin: three columns, to receive, in progress and ready.",
+    },
+    {
+      id: "customer",
+      title: "A customer’s LINE",
+      body: "An automatic message when it’s ready.",
+      alt: "A customer’s LINE: a ready-for-pickup message and the rich menu.",
+    },
+    {
+      id: "store",
+      title: "The shop’s LINE",
+      body: "Know the moment a booking comes in, and confirm payments right in LINE.",
+      alt: "The shop’s LINE: a new online booking and the admin menu.",
+    },
+    {
+      id: "reports",
+      title: "Reports",
+      body: "Revenue, money still owed and returning customers, all worked out.",
+      alt: "Reports: takings this month, money still owed, and order and customer figures.",
+    },
+  ],
+  shotNote: "From the demo site. Sample data.",
+  listenTitle: "Shaped by |the trials",
+  listenIntro: "Around the demo site’s launch the system went through four rounds of trial feedback, and each round fixed what tripped people up.",
+  heardLabel: "What came up",
+  changedLabel: "What we changed",
+  listen: [
+    {
+      heard: "New customers who added the shop on LINE couldn’t link until they had an order, so they missed the welcome coupon.",
+      changed: "“Join as a member” needs only a phone number and a name. If the number is already in use, staff confirm it with a code in the shop.",
+    },
+    {
+      heard: "Coupons only worked once an order had been opened, so customers booking online never saw them.",
+      changed: "Staff pick a coupon as soon as they choose the customer, and LINE members can pick one on the booking page.",
+    },
+    {
+      heard: "Received and in progress were two separate steps, so every order needed an extra tap.",
+      changed: "Orders go straight to in progress once received, and the board has three columns: to receive, in progress, ready.",
+    },
+    {
+      heard: "A mistaken “ready” tap had already sent the customer a message.",
+      changed: "Mistakes can be undone within 7 days, and the customer automatically gets a correction.",
+    },
+  ],
+  surfacesTitle: "What we |built",
+  surfaces: [
+    { tag: "For customers", name: "Shop website", body: "Services, price list and shop details, with online booking." },
+    { tag: "For customers", name: "LINE Official Account", body: "Book and check progress from the rich menu, with an automatic update whenever the status changes." },
+    { tag: "For the shop", name: "Order entry and board", body: "To receive, in progress, ready: update it with a tap on your phone." },
+    { tag: "For the shop", name: "Run it as a team", body: "Separate permissions for the owner and staff, and a record of who did what." },
+    { tag: "For the shop", name: "Payments and reports", body: "Deposits, balances and refunds on record, with daily takings and monthly revenue at a glance." },
+    { tag: "Adjustable", name: "Set up for your shop", body: "Laundry, shoe and bag care, or both. Items, prices and time slots are changed in the admin." },
+  ],
+  proofTitle: "Launch isn’t |the end",
+  proofIntro:
+    "Many needs only show up once a system is in use. We stay with the shop and keep adjusting until it fits. This is how our court booking system has been refined since it went live at a primary school’s indoor badminton court:",
+  proof: [
+    { n: "1,100+", label: "updates", sub: "shaped by the venue’s feedback" },
+    { n: "60+", label: "updates a week on average", sub: "and still going since launch" },
+    { n: "1,200+", label: "automated tests", sub: "so changes don’t break what works" },
+  ],
+  note: "Laravel, Vue and LINE fit laundries and shoe-care shops whose customers already talk to them in LINE. The next product gets its own answer.",
+};
+
+const laundryZh: Case = {
+  slug: "laundry-counter",
+  path: "/work/laundry-counter/",
+  meta: {
+    title: "洗衣洗鞋線上櫃台案例｜奇斯科技 QI SI",
+    description: "奇斯科技打造的洗衣洗鞋線上櫃台：店家官網、線上預約、訂單進度與 LINE 通知一次到位。洗好了按一下，客人 LINE 馬上收到通知。",
+  },
+  card: {
+    kind: "線上櫃台・網站＋LINE",
+    lede: "洗好了按一下，客人 LINE 馬上收到通知；店家官網、線上預約和訂單進度都在同一套系統裡。",
+  },
+  chapter: "案例",
+  name: "洗衣洗鞋線上櫃台",
+  nameAlt: "Laundry & shoe care counter",
+  tagline: "客人不用再問|「好了沒？」",
+  status: "2026 年 12 月示範站上線",
+  summary: "洗好了按一下，客人 LINE 馬上收到通知。洗衣店、鞋包洗護店都能用，官網、預約、訂單進度一次到位；不用從頭開發，設定好就上線。",
+  facts: [
+    { k: "我們打造", v: "店家官網、LINE\u00a0官方帳號、開單與訂單看板、管理後台" },
+    { k: "使用者", v: "客人，以及店家的業主與店員" },
+    { k: "版本", v: "示範站已上線，持續更新中" },
+    { k: "適用", v: "洗衣店、鞋包洗護店" },
+  ],
+  stageCaption: "畫面截自示範站：店家官網，以及客人的 LINE。店家與資料為示意。",
+  demo: {
+    kicker: "40 秒看懂",
+    title: "洗好怎麼通知客人，開單、收款怎麼做",
+    caption: "操作示意動畫，客人與訂單為示意資料。",
+    label: "洗衣洗鞋線上櫃台操作示範影片",
+  },
+  beforeTitle: "用了之後|差在哪",
+  beforeLabel: "以前",
+  afterLabel: "現在",
+  before: [
+    { was: "「我的鞋洗好了嗎？」電話、LINE 一直問。", now: "洗好按一下，客人 LINE 自動收到通知。" },
+    { was: "手寫單據，找一張單要翻半天。", now: "輸入電話就帶出舊客人，品項、加購自動算錢。" },
+    { was: "轉帳要一筆一筆對，誰付了誰沒付記不清。", now: "查到入帳隨手確認，付款狀態清清楚楚。" },
+    { was: "哪些單洗好了還沒拿，要到架上一件一件找。", now: "看板分成待收件、處理中、洗好了，每張單在哪一眼看到。" },
+    { was: "官網、價目表要另外找人做。", now: "官網、價目表、線上預約，都在同一套系統裡。" },
+    { was: "這個月賺多少，要自己一筆一筆加。", now: "每日收款、每月營收，報表直接算好。" },
+  ],
+  featuresTitle: "系統怎麼|運作",
+  features: [
+    {
+      id: "web",
+      title: "店家官網",
+      body: "服務項目、價目表、門市資訊，客人自己看、自己約。",
+      alt: "店家官網首頁：服務介紹與預約送洗按鈕。",
+    },
+    {
+      id: "board",
+      title: "訂單看板",
+      body: "每張單走到哪一眼看到，按一下就換下一步。",
+      alt: "店家後台訂單看板：待收件、處理中、洗好了三欄。",
+    },
+    {
+      id: "customer",
+      title: "客人的 LINE",
+      body: "洗好了自動通知。",
+      alt: "客人的 LINE：洗好了可以來取件通知與圖文選單。",
+    },
+    {
+      id: "store",
+      title: "店家的 LINE",
+      body: "有新預約馬上知道，在 LINE 上就能確認收款。",
+      alt: "店家的 LINE：新的線上預約通知與管理選單。",
+    },
+    {
+      id: "reports",
+      title: "報表",
+      body: "營收、應收未收、回頭客，直接算好。",
+      alt: "報表：本月實收、應收未收、訂單與客人統計。",
+    },
+  ],
+  shotNote: "截自示範站，資料為示意。",
+  listenTitle: "跟著試用的回饋，|一次改一點",
+  listenIntro: "示範站上線前後，已經做了四輪試用回饋，每一輪都照試用時卡住的地方調整。",
+  heardLabel: "遇到的狀況",
+  changedLabel: "我們的調整",
+  listen: [
+    {
+      heard: "新客人加了 LINE，卻要先有訂單才能綁定，拿不到新人票券。",
+      changed: "改成「加入會員」只填電話和稱呼；電話已經有人用時，到店由店員輸入確認碼。",
+    },
+    {
+      heard: "票券只能在開單之後使用，客人在官網預約時看不到。",
+      changed: "櫃台開單選好客人就能直接選票券，LINE 會員在預約頁也能選。",
+    },
+    {
+      heard: "「已收件」和「處理中」分成兩步，每張單都要多按一次。",
+      changed: "收件後直接進入處理中，看板改成待收件、處理中、洗好了三欄。",
+    },
+    {
+      heard: "不小心按了「洗好了」，客人已經收到通知。",
+      changed: "7 天內可以復原，系統會自動發更正通知給客人。",
+    },
+  ],
+  surfacesTitle: "我們|打造的部分",
+  surfaces: [
+    { tag: "客人用", name: "店家官網", body: "服務項目、價目表、門市資訊，線上預約送洗。" },
+    { tag: "客人用", name: "LINE 官方帳號", body: "圖文選單預約、查進度，狀態一變自動通知。" },
+    { tag: "店家用", name: "開單與訂單看板", body: "收件、處理、可取件，手機點一下就更新。" },
+    { tag: "店家用", name: "多人一起管", body: "業主、店員分開權限，誰按了什麼都查得到。" },
+    { tag: "店家用", name: "收款與報表", body: "訂金、尾款、退款都有紀錄，每日收款、每月營收直接看。" },
+    { tag: "都能改", name: "照你的店設定", body: "洗衣、鞋包或兩種都做，品項、價格、時段後台自己改。" },
+  ],
+  proofTitle: "上線|不是結案",
+  proofIntro: "很多需求是用了才知道，我們會陪著店家一起把系統改到順手。我們做的球場預約系統，在國小室內羽球場上線後，是這樣一路改過來的：",
+  proof: [
+    { n: "1,100+", label: "次更新", sub: "跟著場館回饋一路改" },
+    { n: "60+", label: "平均每週更新次數", sub: "上線後一直沒停" },
+    { n: "1,200+", label: "項自動化測試", sub: "改得再多也不怕弄壞" },
+  ],
+  note: "對客人本來就用 LINE 聯絡的洗衣店、洗鞋店來說，Laravel、Vue 加上 LINE 是最適合的組合。下一個產品，會有屬於它的答案。",
+};
+
+// The work index lists them in this order, after FreshToGo; the home page shows the first two.
 export const cases: Record<CaseSlug, Record<Lang, Case>> = {
   "wawa-house": { en: shopEn, zh: shopZh },
   "court-booking": { en: courtEn, zh: courtZh },
   "scrap-cars": { en: scrapEn, zh: scrapZh },
+  "laundry-counter": { en: laundryEn, zh: laundryZh },
 };
 export const caseSlugs = Object.keys(cases) as CaseSlug[];
 
