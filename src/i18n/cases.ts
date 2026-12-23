@@ -55,6 +55,8 @@ export interface Case {
   summary: string;
   facts: Pair[];
   stageCaption: string;
+  /** the demo video at the top of “how it works”: a label with its length, a heading, a note under it, and the player’s accessible name */
+  demo: { kicker: string; title: string; caption: string; label: string };
   beforeTitle: string;
   beforeLabel: string;
   afterLabel: string;
@@ -120,6 +122,13 @@ const courtEn: Case = {
   ],
   stageCaption:
     "Real screens from the system (Chinese UI): the operator’s schedule and the public booking grid on a phone. Names and bookings are sample data; the venue name is replaced.",
+  demo: {
+    kicker: "Demo · 40 seconds",
+    title: "How players book, and how the operator confirms",
+    caption:
+      "An animated walkthrough (Chinese UI): a booking made in the middle of the night, a slot that can’t be booked twice, a transfer confirmed in LINE, a refund worked out by the venue’s rules, and a regular asked to renew. Names and bookings are sample data.",
+    label: "Court booking system demo video",
+  },
   beforeTitle: "What changed for the |venue",
   beforeLabel: "Before",
   afterLabel: "Now",
@@ -269,6 +278,12 @@ const courtZh: Case = {
     { k: "場館", v: "新北市，三面室內羽球場" },
   ],
   stageCaption: "畫面取自系統實際介面：業主端的場地管理，以及手機上的公開查詢頁。姓名與預約為示意資料，場館名稱已替換。",
+  demo: {
+    kicker: "示範影片・40 秒",
+    title: "球友怎麼預約，業主怎麼確認",
+    caption: "操作示意動畫：半夜也能自己預約、同一格不會被訂兩次、在 LINE 上確認匯款、退費照規則算好、長租快到期自動問續租。姓名與預約為示意資料。",
+    label: "球場預約系統操作示範影片",
+  },
   beforeTitle: "場館的日常，|變了什麼",
   beforeLabel: "以前",
   afterLabel: "現在",
@@ -420,6 +435,13 @@ const scrapEn: Case = {
   ],
   stageCaption:
     "Real screens (Chinese UI): the back office with sample data, and a tow notice in LINE from the live system, with personal details blurred.",
+  demo: {
+    kicker: "Demo · 29 seconds",
+    title: "Four rules the system now runs by itself",
+    caption:
+      "An animated explainer (Chinese UI): subsidy eligibility checked at intake, admin and partners no longer going through the owner, same-day and booked tows on one schedule, and a LINE reminder of the day’s tows every morning. Vehicles and garages are sample data.",
+    label: "Scrap-car purchase and towing system explainer video",
+  },
   beforeTitle: "What changed for the |business",
   beforeLabel: "Before",
   afterLabel: "Now",
@@ -564,6 +586,12 @@ const scrapZh: Case = {
     { k: "服務區域", v: "雙北" },
   ],
   stageCaption: "畫面取自系統實際介面：後台為示意資料；LINE 畫面為實際使用中的拖吊通知，個人資料已模糊處理。",
+  demo: {
+    kicker: "示範影片・29 秒",
+    title: "四個核心機制，系統自己怎麼跑",
+    caption: "機制示意動畫：收車當下判定補助資格、行政和業務不必再透過業主、臨時插單和預約排在同一張表、每天早上用 LINE 提醒待拖吊的車。車輛與廠商為示意資料。",
+    label: "報廢車收購與拖吊管理系統機制動畫說明",
+  },
   beforeTitle: "每天的工作，|變了什麼",
   beforeLabel: "以前",
   afterLabel: "現在",
@@ -738,6 +766,13 @@ const shopEn: Case = {
   ],
   stageCaption:
     "Real screens from the system (Chinese UI): the catalogue and a product page on a phone. Products, photos and prices are sample data.",
+  demo: {
+    kicker: "Demo · 30 seconds",
+    title: "How AI drafts the copy, and how shipping and points add up",
+    caption:
+      "An animated walkthrough (Chinese UI): the admin’s “AI, write it for me” product copy, same-day delivery priced by distance, and points for purchases and for referring a friend.",
+    label: "WAWA HOUSE website and admin demo video",
+  },
   beforeTitle: "What changed for the |shop",
   beforeLabel: "Before",
   afterLabel: "Now",
@@ -882,6 +917,12 @@ const shopZh: Case = {
     { k: "品類", v: "香水、居家香氛、彩妝保養" },
   ],
   stageCaption: "畫面取自系統實際介面：商品列表，以及手機上的商品頁。商品、照片與價格為示意資料。",
+  demo: {
+    kicker: "示範影片・30 秒",
+    title: "AI 怎麼幫忙寫文案，運費和點數怎麼自動算",
+    caption: "操作示意動畫：後台「AI 幫我寫」商品文案、當天配送依距離試算運費、消費轉點數與推薦好友。",
+    label: "泰香旺旺屋品牌官網與後台操作示範影片",
+  },
   beforeTitle: "店家的日常，|變了什麼",
   beforeLabel: "以前",
   afterLabel: "現在",

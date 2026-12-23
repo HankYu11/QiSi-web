@@ -19,6 +19,14 @@ import shopStorefront from "../assets/shop/storefront.png";
 import shopProduct from "../assets/shop/product-mobile.png";
 import shopTransfers from "../assets/shop/liff-transfers.png";
 import shopAdmin from "../assets/shop/admin-transfers.png";
+// Demo videos (from the imdong.dev project folders, each with its poster frame)
+import { getImage } from "astro:assets";
+import courtDemo from "../assets/court/court-booking-demo.mp4";
+import courtDemoPoster from "../assets/court/court-booking-demo-poster.jpg";
+import scrapDemo from "../assets/scrap/scrap-cars-demo.mp4";
+import scrapDemoPoster from "../assets/scrap/scrap-cars-demo-poster.jpg";
+import shopDemo from "../assets/shop/wawa-house-demo.mp4";
+import shopDemoPoster from "../assets/shop/wawa-house-demo-poster.jpg";
 
 interface Props {
   t: Copy;
@@ -31,6 +39,13 @@ const wide = [720, 1080, 1440];
 const wideSizes = "(min-width: 1360px) 760px, (min-width: 900px) 56vw, 92vw";
 const stageBrowser = { "court-booking": courtSchedule, "scrap-cars": scrapVehicles, "wawa-house": shopStorefront }[c.slug];
 const stagePhone = { "court-booking": courtGrid, "scrap-cars": scrapLine, "wawa-house": shopProduct }[c.slug];
+// width/height are the video's own, so the frame holds its space before the poster loads
+const demo = {
+  "court-booking": { src: courtDemo, poster: courtDemoPoster, w: 1920, h: 1080 },
+  "scrap-cars": { src: scrapDemo, poster: scrapDemoPoster, w: 1920, h: 1080 },
+  "wawa-house": { src: shopDemo, poster: shopDemoPoster, w: 1280, h: 720 },
+}[c.slug];
+const demoPoster = await getImage({ src: demo.poster, format: "webp", width: Math.min(1600, demo.poster.width) });
 ---
 
 <article class="case cp-case" aria-labelledby="case-title">
@@ -116,6 +131,26 @@ const stagePhone = { "court-booking": courtGrid, "scrap-cars": scrapLine, "wawa-
   <!-- Features -->
   <section class="wrap features" aria-labelledby="features-title">
     <h2 id="features-title" class="t-h2" set:html={md(c.featuresTitle)} />
+    <figure class="demo" data-reveal>
+      <figcaption class="demo-head">
+        <span class="demo-k">{c.demo.kicker}</span>
+        <span class="demo-t">{c.demo.title}</span>
+      </figcaption>
+      <div class="demo-frame">
+        <video
+          src={demo.src}
+          poster={demoPoster.src}
+          width={demo.w}
+          height={demo.h}
+          muted
+          playsinline
+          loop
+          controls
+          preload="metadata"
+          aria-label={c.demo.label}></video>
+      </div>
+      <p class="demo-note muted">{c.demo.caption}</p>
+    </figure>
     <ol role="list" class="feat-list">
       {
         c.features.map((f, i) => (
@@ -616,6 +651,44 @@ const stagePhone = { "court-booking": courtGrid, "scrap-cars": scrapLine, "wawa-
     display: grid;
     gap: clamp(48px, 5vw, 72px);
     margin-top: clamp(40px, 5vw, 72px);
+  }
+  /* demo video: full width so the on-screen text stays legible */
+  .demo {
+    display: grid;
+    gap: clamp(14px, 1.6vw, 20px);
+    margin-top: clamp(32px, 4vw, 56px);
+  }
+  .demo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+  }
+  .demo-k {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--orange-text);
+  }
+  .demo-t {
+    font-weight: 700;
+    font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem);
+    color: var(--navy);
+  }
+  .demo-frame {
+    border-radius: calc(var(--radius) * 1.4);
+    overflow: hidden;
+    background: var(--navy);
+    box-shadow: 0 40px 80px -48px #1b285099;
+  }
+  .demo-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .demo-note {
+    font-size: 0.88rem;
+    max-width: 52em;
   }
   .feat {
     display: grid;
