@@ -54,7 +54,7 @@ const en = {
     },
     chapter: "Work",
     title: "Built, shipped, |and still shipping.",
-    intro: "These products are live. We built each one end to end, and we kept shipping after launch, based on what the people using it ran into. Our own prototypes sit apart, under In the lab.",
+    intro: "These products are live. We built each one end to end, and we kept shipping after launch, based on what the people using it ran into. Our own products still in testing sit apart, under In the lab.",
     jump: "Projects on this page",
     labTitle: "In the lab",
     labIntro: "Our own products, built the same way and not released yet.",
