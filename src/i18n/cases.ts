@@ -2,10 +2,13 @@
 // The pages follow imdong.dev, the projects' own portfolio (court/, scrapcar/, wawahouse/, wash/, read December 2026):
 // headline, summary, before / now, the screens and their captions, “what you get” (here, “what we built”) and the
 // after-launch numbers are its wording, in our voice (“we”, not “I”). Its screenshots and demo videos are used as they are.
-// Not from imdong.dev: the release dates (checked against each repository's first production deploy), the “shaped by
+// The `card` copy (home page, work index, cross-links) follows imdong.dev's home-page cards: its tag is the kind, and its
+// headline and points, joined into sentences, are the lede; the monthly price on the tag is left out.
+// Not from imdong.dev: the release dates (checked against each repository's first production deploy) and the “shaped by
 // the people using it” examples (from the repositories' history; laundry from cleaning_order_system docs/MVP_PLAN.md §11
-// and PROGRESS.md), and the `card` copy, which is unchanged because the home page and the work index show it.
-// The laundry page shows the court system's numbers, as imdong.dev does, because the laundry counter has no store live yet.
+// and PROGRESS.md).
+// The laundry counter is still in development: the work index lists it under In the lab (workList.ts), and its page
+// shows the court system's numbers, as imdong.dev does, because it has no store live yet.
 // WAWA HOUSE is named with the client's agreement; the other clients stay anonymous.
 
 import type { Lang } from "./copy";
@@ -65,8 +68,8 @@ const courtEn: Case = {
       "How QI SI built a booking system for an indoor badminton court at a primary school: a public booking site, a LINE Official Account and an admin. Players check free courts and book on their own.",
   },
   card: {
-    kind: "Booking system · Web + LINE",
-    lede: "Players check free courts on the web or in LINE, no sign-up needed. The operator confirms each booking with one tap in LINE.",
+    kind: "Sports venues",
+    lede: "A front desk that never clocks off. Players book on the web or in LINE without waiting for a reply, even at midnight, and the owner confirms bookings and handles refunds in LINE. An indoor badminton court at a primary school uses it every day.",
   },
   chapter: "Case study",
   name: "Court booking",
@@ -194,8 +197,8 @@ const courtZh: Case = {
     description: "奇斯科技為國小室內羽球場打造的預約系統：公開預約網站、LINE 官方帳號與管理後台。球友上網查空場、自己預約，不用等場館回訊息。",
   },
   card: {
-    kind: "預約系統・網站＋LINE",
-    lede: "球友不用註冊，在網站或 LINE 就能查空場、送出預約；業主在 LINE 按一下就能確認。",
+    kind: "運動場館",
+    lede: "多一個不下班的櫃台：球友上網、在 LINE 都能自己預約，不用等你回訊息，半夜也接得到單；老闆在 LINE 上就能確認、處理退款。國小室內羽球場天天在用。",
   },
   chapter: "案例",
   name: "羽球場預約系統",
@@ -307,8 +310,8 @@ const scrapEn: Case = {
       "How QI SI built the purchase and towing system for a scrap-car business in Taipei: towing, registry paperwork and accounts that no longer live in the owner’s head.",
   },
   card: {
-    kind: "Operations system · LINE + web",
-    lede: "Salespeople, drivers and the courier work entirely in LINE. The owner and office see every car, from the tow to the paperwork, in one back office.",
+    kind: "Custom back office",
+    lede: "Built for a scrap-car recycler in northern Taiwan: live scheduling and paperwork tracking, with the owner, the office and partner salespeople splitting the work in LINE.",
   },
   chapter: "Case study",
   name: "Scrap-car operations",
@@ -433,8 +436,8 @@ const scrapZh: Case = {
     description: "奇斯科技為雙北一家報廢車業者打造的收購與拖吊管理系統：拖吊、監理、帳務不用再靠業主腦袋記，業主、行政、司機和合作業務都在同一套系統裡。",
   },
   card: {
-    kind: "營運管理系統・LINE＋網頁",
-    lede: "業務、司機、送件大哥全在 LINE 上作業；業主和行政在同一個後台，從拖吊到監理站，每台車都看得到。",
+    kind: "客製化後台",
+    lede: "為北台灣報廢車回收業者打造：動態排程、行政進度追蹤，業主、行政、合作業務用 LINE 分工。",
   },
   chapter: "案例",
   name: "報廢車收購管理系統",
@@ -562,8 +565,8 @@ const shopEn: Case = {
       "How QI SI built WAWA HOUSE’s brand website, admin and LINE membership: a fragrance and beauty shop that sold on Shopee for ten years now has a website of its own.",
   },
   card: {
-    kind: "Shop website · Web + LINE",
-    lede: "A fragrance shop’s own storefront, with members and order updates in LINE, and an admin where AI drafts the product copy.",
+    kind: "Brand website + admin",
+    lede: "A fragrance and beauty brand after ten years on Shopee: its own website, LINE membership and points on every purchase, with AI helping write product copy in the admin.",
   },
   chapter: "Case study",
   name: "WAWA HOUSE",
@@ -706,8 +709,8 @@ const shopZh: Case = {
     description: "奇斯科技為泰香旺旺屋打造的品牌官網＋後台＋LINE 會員系統：經營蝦皮多年的香氛美妝店，這次換自己的官網上場。",
   },
   card: {
-    kind: "選物店官網與購物・網站＋LINE",
-    lede: "香氛選物店自己的官網與購物車，會員和訂單通知都在 LINE；後台還有 AI 幫忙寫商品文案。",
+    kind: "品牌官網＋後台",
+    lede: "經營蝦皮十年的香氛美妝品牌：品牌官網、LINE 會員、消費點數，後台 AI 幫忙寫商品文案。",
   },
   chapter: "案例",
   name: "泰香旺旺屋",
@@ -852,14 +855,14 @@ const laundryEn: Case = {
       "How QI SI built an online counter for laundries and shoe-care shops: the shop’s website, online booking, order progress and LINE updates in one system. Tap once when an order is done, and the customer hears in LINE.",
   },
   card: {
-    kind: "Online counter · Web + LINE",
-    lede: "Tap once when an order is done and the customer hears in LINE. The shop’s website, online booking and order progress live in one system.",
+    kind: "Laundries, shoe and bag care",
+    lede: "No more “is it ready yet?” Tap once when an order is done and the customer hears in LINE. Type a phone number to bring up a regular and open an order in a minute; confirm transfers as they arrive, and the reports add themselves up. Website, price list and online booking included.",
   },
-  chapter: "Case study",
+  chapter: "In the lab",
   name: "Laundry & shoe care counter",
   nameAlt: "洗衣洗鞋線上櫃台",
   tagline: "No more “is it |ready yet?”",
-  status: "Demo live since December 2026",
+  status: "In development, demo site live",
   summary:
     "Tap once when an order is ready, and the customer hears in LINE straight away. It works for laundries and shoe and bag care shops alike, with the website, booking and order progress all in one. Nothing to build from scratch: set it up and go live.",
   facts: [
@@ -988,14 +991,14 @@ const laundryZh: Case = {
     description: "奇斯科技打造的洗衣洗鞋線上櫃台：店家官網、線上預約、訂單進度與 LINE 通知一次到位。洗好了按一下，客人 LINE 馬上收到通知。",
   },
   card: {
-    kind: "線上櫃台・網站＋LINE",
-    lede: "洗好了按一下，客人 LINE 馬上收到通知；店家官網、線上預約和訂單進度都在同一套系統裡。",
+    kind: "洗衣店、鞋包洗護店",
+    lede: "客人不用再問「好了沒？」洗好按一下，客人 LINE 自動收到通知；輸入電話帶出舊客人，一分鐘開好單；查到匯款隨手確認，報表直接算好。官網、價目表、線上預約都包含。",
   },
-  chapter: "案例",
+  chapter: "研發中",
   name: "洗衣洗鞋線上櫃台",
   nameAlt: "Laundry & shoe care counter",
   tagline: "客人不用再問|「好了沒？」",
-  status: "2026 年 12 月示範站上線",
+  status: "開發中，示範站已上線",
   summary: "洗好了按一下，客人 LINE 馬上收到通知。洗衣店、鞋包洗護店都能用，官網、預約、訂單進度一次到位；不用從頭開發，設定好就上線。",
   facts: [
     { k: "我們打造", v: "店家官網、LINE\u00a0官方帳號、開單與訂單看板、管理後台" },
