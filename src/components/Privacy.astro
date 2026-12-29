@@ -83,15 +83,16 @@ const paths = { zh: privacy.zh.path, en: privacy.en.path };
     margin-top: 10px;
   }
   ul {
-    display: grid;
-    gap: 10px;
     padding-left: 1.2em;
     list-style: disc;
+  }
+  li + li {
+    margin-top: 10px;
   }
   ul + p {
     margin-top: 14px;
   }
-  li :global(em) {
+  .legal-in :global(em) {
     font-style: normal;
     font-weight: 700;
     color: var(--navy);
