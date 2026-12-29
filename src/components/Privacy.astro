@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "./Header.astro";
+import Contact from "./Contact.astro";
+import Effects from "./Effects.astro";
+import { copy, type Lang } from "../i18n/copy";
+import { privacy } from "../i18n/privacy";
+import { md } from "../i18n/md";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const p = privacy[lang];
+const paths = { zh: privacy.zh.path, en: privacy.en.path };
+---
+
+<Base t={t} lang={lang} title={p.meta.title} description={p.meta.description} paths={paths}>
+  <a class="skip" href="#main">{t.a11y.skip}</a>
+  <Header t={t} lang={lang} paths={paths} />
+  <main id="main" class="legal">
+    <article class="wrap legal-in">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <h1 class="t-h2">{p.title}</h1>
+      <p class="updated">{p.updated}</p>
+      <p class="intro">{p.intro}</p>
+      {
+        p.sections.map((s) => (
+          <section>
+            <h2>{s.h}</h2>
+            {s.li && (
+              <ul>
+                {s.li.map((li) => (
+                  <li set:html={md(li)} />
+                ))}
+              </ul>
+            )}
+            {s.p?.map((para) => <p set:html={md(para)} />)}
+          </section>
+        ))
+      }
+    </article>
+  </main>
+  <Contact t={t} lang={lang} paths={paths} />
+  <Effects />
+</Base>
+
+<script>
+  import "../scripts/site";
+</script>
+
+<style>
+  .legal {
+    background: var(--cream);
+    padding-block: clamp(112px, 12vw, 160px) clamp(56px, 6vw, 88px);
+  }
+  .legal-in {
+    max-width: 760px;
+  }
+  .eyebrow {
+    font-weight: 700;
+    color: var(--orange-text);
+    margin-bottom: 8px;
+  }
+  .updated {
+    color: var(--slate);
+    margin-top: 12px;
+  }
+  .intro {
+    margin-top: 32px;
+    font-size: 1.075rem;
+  }
+  section {
+    margin-top: clamp(32px, 4vw, 44px);
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  p + p {
+    margin-top: 10px;
+  }
+  ul {
+    display: grid;
+    gap: 10px;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  ul + p {
+    margin-top: 14px;
+  }
+  li :global(em) {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  li::marker {
+    color: var(--navy-2);
+  }
+</style>
